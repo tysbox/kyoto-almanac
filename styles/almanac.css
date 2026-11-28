@@ -9,16 +9,33 @@
   --bg-washi-soft: #F6F6EE;
   --bg-card: #FAF9F3;
   --bg-card-elevated: #FFFFFF;
+  --bg-grad-top: #F3F4EC;
+  --bg-grad-bottom: #E9EAE0;
 
   --ink-sumi: #2B2F36;
+  --ink-soft: #4A4F58;
   --ink-muted: #5C616B;
+  --ink-soft2: #6B707A;
   --ink-subtle: #7B808A;
+  --ink-faint: #8E939E;
+  --on-ink: #F7F7F0;
+  --hover-ink: #3E444E;
 
   --accent-kincha: #7A5810;
   --accent-kincha-soft: rgba(122, 88, 16, 0.10);
+  --accent-kincha-border: rgba(122, 88, 16, 0.35);
+  --accent-kincha-seal-border: rgba(122, 88, 16, 0.28);
 
   --border-washi: #DCD9CA;
   --border-subtle: #E7E5D8;
+  --border-soft: #ECE9DA;
+  --badge-bg: #EFECE0;
+  --seal-bg: #FAF8F0;
+  --header-bg: rgba(238, 239, 230, 0.95);
+  --scrim-bg: rgba(238, 233, 223, 0.80);
+
+  --card-shadow: rgba(43, 47, 54, 0.035);
+  --card-shadow-hover: rgba(43, 47, 54, 0.065);
 
   /* 季節・七十二候に応じて JS から動的に更新される襲の色目 */
   --kasane-top: #7A5810;
@@ -28,6 +45,81 @@
   /* レスポンシブ幅トークン */
   --layout-max-width: 48rem; /* Tailwind max-w-3xl (768px) */
   --sheet-max-width: 680px;
+}
+
+/* ダークモード（Kyoto-Strata準拠パレット）: data-theme="dark" または OS設定がdarkのauto時 */
+:root[data-theme="dark"] {
+  --bg-washi: #101226;
+  --bg-washi-soft: #2B3058;
+  --bg-card: #202446;
+  --bg-card-elevated: #2B3058;
+  --bg-grad-top: #14162E;
+  --bg-grad-bottom: #0C0E1E;
+
+  --ink-sumi: #E7E5EF;
+  --ink-soft: #C9C8DE;
+  --ink-muted: #B9B8D4;
+  --ink-soft2: #A9A8C6;
+  --ink-subtle: #8E8DA8;
+  --ink-faint: #7A7994;
+  --on-ink: #101226;
+  --hover-ink: #3A4066;
+
+  --accent-kincha: #E0BB68;
+  --accent-kincha-soft: rgba(224, 187, 104, 0.14);
+  --accent-kincha-border: rgba(224, 187, 104, 0.4);
+  --accent-kincha-seal-border: rgba(224, 187, 104, 0.35);
+
+  --border-washi: #343A66;
+  --border-subtle: #2B3058;
+  --border-soft: #343A66;
+  --badge-bg: #2B3058;
+  --seal-bg: #2B3058;
+  --header-bg: rgba(16, 18, 38, 0.92);
+  --scrim-bg: rgba(16, 18, 38, 0.80);
+
+  --card-shadow: rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-washi: #101226;
+    --bg-washi-soft: #2B3058;
+    --bg-card: #202446;
+    --bg-card-elevated: #2B3058;
+    --bg-grad-top: #14162E;
+    --bg-grad-bottom: #0C0E1E;
+
+    --ink-sumi: #E7E5EF;
+    --ink-soft: #C9C8DE;
+    --ink-muted: #B9B8D4;
+    --ink-soft2: #A9A8C6;
+    --ink-subtle: #8E8DA8;
+    --ink-faint: #7A7994;
+    --on-ink: #101226;
+    --hover-ink: #3A4066;
+
+    --accent-kincha: #E0BB68;
+    --accent-kincha-soft: rgba(224, 187, 104, 0.14);
+    --accent-kincha-border: rgba(224, 187, 104, 0.4);
+    --accent-kincha-seal-border: rgba(224, 187, 104, 0.35);
+
+    --border-washi: #343A66;
+    --border-subtle: #2B3058;
+    --border-soft: #343A66;
+    --badge-bg: #2B3058;
+    --seal-bg: #2B3058;
+    --header-bg: rgba(16, 18, 38, 0.92);
+    --scrim-bg: rgba(16, 18, 38, 0.80);
+
+    --card-shadow: rgba(0, 0, 0, 0.35);
+    --card-shadow-hover: rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
 }
 
 /* 2. ベース・和紙背景・書体 */
@@ -43,14 +135,15 @@ body {
   margin: 0;
   background-color: var(--bg-washi);
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(122, 88, 16, 0.04) 0%, transparent 45%),
-    radial-gradient(circle at 85% 22%, rgba(74, 107, 83, 0.04) 0%, transparent 45%),
-    linear-gradient(180deg, #F3F4EC 0%, var(--bg-washi) 45%, #E9EAE0 100%);
+    radial-gradient(circle at 15% 10%, var(--accent-kincha-soft) 0%, transparent 45%),
+    radial-gradient(circle at 85% 22%, rgba(74, 107, 83, 0.06) 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-washi) 45%, var(--bg-grad-bottom) 100%);
   color: var(--ink-sumi);
   font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .font-serif-jp {
@@ -97,14 +190,14 @@ body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-washi);
   border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(43, 47, 54, 0.035);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 10px var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
 }
 
 .washi-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(43, 47, 54, 0.065);
-  border-color: rgba(122, 88, 16, 0.35);
+  box-shadow: 0 8px 20px var(--card-shadow-hover);
+  border-color: var(--accent-kincha-border);
 }
 
 .kanji-seal {
@@ -117,8 +210,8 @@ body {
   font-family: 'Noto Serif JP', serif;
   font-weight: 700;
   font-size: 0.95rem;
-  border: 1px solid rgba(122, 88, 16, 0.28);
-  background-color: #FAF8F0;
+  border: 1px solid var(--accent-kincha-seal-border);
+  background-color: var(--seal-bg);
   color: var(--accent-kincha);
   flex-shrink: 0;
 }
@@ -135,9 +228,9 @@ body {
 
 .sticky-filter-bar {
   position: sticky;
-  top: 64px;
+  top: 190px;
   z-index: 25;
-  background: rgba(238, 239, 230, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-washi);
 }
@@ -152,14 +245,14 @@ body {
 }
 
 .pill-btn:hover {
-  border-color: rgba(122, 88, 16, 0.45);
+  border-color: var(--accent-kincha-border);
   color: var(--ink-sumi);
 }
 
 .pill-btn.active {
   background-color: var(--ink-sumi);
   border-color: var(--ink-sumi);
-  color: #F7F7F0;
+  color: var(--on-ink);
   font-weight: 600;
 }
 
@@ -193,7 +286,7 @@ body {
 
 .picker-select:focus {
   border-color: var(--accent-kincha);
-  box-shadow: 0 0 0 3px rgba(122, 88, 16, 0.12);
+  box-shadow: 0 0 0 3px var(--accent-kincha-soft);
 }
 
 /* 6. 行動詳細ボトムシート（モバイルボトムシート / デスクトップ中央モーダル） */
@@ -201,7 +294,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(28, 31, 36, 0.46);
+  background: var(--scrim-bg);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: flex-end;
@@ -223,7 +316,7 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-washi);
   border-radius: 24px 24px 0 0;
-  box-shadow: 0 -10px 40px rgba(20, 24, 30, 0.18);
+  box-shadow: 0 -10px 40px var(--card-shadow-hover);
   transform: translateY(100%);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
@@ -240,12 +333,18 @@ body {
   .sheet-panel {
     border-radius: 20px;
     transform: translateY(18px) scale(0.985);
-    box-shadow: 0 20px 50px rgba(20, 24, 30, 0.2);
+    box-shadow: 0 20px 50px var(--card-shadow-hover);
   }
 }
 
 .sheet-backdrop.open .sheet-panel {
   transform: translateY(0) scale(1);
+}
+
+@media (min-width: 640px) {
+  .sticky-filter-bar {
+    top: 215px;
+  }
 }
 
 /* 7. 通知トースト */
@@ -256,7 +355,7 @@ body {
   transform: translateX(-50%) translateY(24px);
   z-index: 80;
   background: var(--ink-sumi);
-  color: #F7F7F0;
+  color: var(--on-ink);
   padding: 10px 18px;
   border-radius: 9999px;
   font-size: 0.82rem;

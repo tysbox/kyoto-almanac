@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EEEFE6" />
   <title>旬巡京歳時記 — Kyoto Almanac Quest</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -16,46 +17,54 @@
   <div id="top-kasane-bar" class="kasane-top-bar"></div>
 
   <!-- 独立した最上段タイトル＋右端言語切替 -->
-  <header class="sticky top-0 z-30 bg-[#EEEFE6]/95 backdrop-blur-md border-b border-[#DCD9CA]">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex items-start justify-between gap-3">
-      <!-- 独立した最上段タイトル（上下入れ替え・大小差） -->
+  <header class="sticky top-0 z-30 bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border-washi)]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-12 flex flex-col items-center gap-4">
+      <!-- 最上段中央：大きなタイトル -->
       <button
         type="button"
         id="brand-home-btn"
-        class="text-left group focus:outline-none min-w-0 flex-1"
+        class="group focus:outline-none text-center"
       >
         <div
           id="brand-primary-title"
-          class="font-serif-jp text-lg sm:text-xl font-bold tracking-wide text-[#2B2F36] group-hover:text-[#7A5810] transition-colors leading-snug"
+          class="font-serif-jp text-3xl sm:text-4xl font-bold tracking-wide text-[var(--ink-sumi)] group-hover:text-[var(--accent-kincha)] transition-colors leading-tight"
         >
           「旬巡」京歳時記
         </div>
         <div
           id="brand-secondary-title"
-          class="text-[11px] sm:text-xs tracking-[0.06em] text-[#6B707A] mt-0.5 leading-tight"
+          class="text-xs sm:text-sm tracking-[0.18em] text-[var(--ink-soft2)] mt-2 leading-tight"
         >
           Kyoto Almanac Quest
         </div>
       </button>
 
-      <!-- 右端：日英言語切替のみ -->
-      <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
-        <div class="inline-flex rounded-full border border-[#DCD9CA] bg-[#FAF9F3] p-0.5">
+      <!-- 下段：両端に小さな言語切替（左）・モード切替（右） -->
+      <div class="w-full flex items-center justify-between">
+        <div class="inline-flex rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] p-0.5">
           <button
             type="button"
             id="lang-ja-btn"
-            class="px-3 py-1 rounded-full text-xs font-medium transition-colors bg-[#2B2F36] text-[#F7F7F0]"
+            class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors bg-[var(--ink-sumi)] text-[var(--on-ink)]"
           >
             JP
           </button>
           <button
             type="button"
             id="lang-en-btn"
-            class="px-3 py-1 rounded-full text-xs font-medium transition-colors text-[#5C616B] hover:text-[#2B2F36]"
+            class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)]"
           >
             EN
           </button>
         </div>
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="px-2 py-0.5 rounded-full text-[10px] font-medium border border-[var(--border-washi)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] transition-colors"
+          title="表示モード切替 (Auto / Light / Dark)"
+        >
+          AUTO
+        </button>
       </div>
     </div>
   </header>
@@ -75,52 +84,52 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span
               id="portal-ki-label"
-              class="text-xs font-semibold tracking-widest text-[#7A5810] uppercase"
+              class="text-xs font-semibold tracking-widest text-[var(--accent-kincha)] uppercase"
             >
               今の京都の気配
             </span>
             <span
               id="portal-today-date-badge"
-              class="text-xs px-2.5 py-1 rounded-full bg-[#F2F1E6] text-[#5C616B] border border-[#E2DFD0]"
+              class="text-xs px-2.5 py-1 rounded-full bg-[var(--bg-washi-soft)] text-[var(--ink-muted)] border border-[var(--border-subtle)]"
             >
               11月29日
             </span>
           </div>
 
           <div>
-            <div id="portal-kou-sub" class="text-xs text-[#6B707A] mb-1">
+            <div id="portal-kou-sub" class="text-xs text-[var(--ink-soft2)] mb-1">
               二十四節気 小雪・次候
             </div>
             <h1
               id="portal-kou-name"
-              class="font-serif-jp text-2xl sm:text-[1.7rem] font-bold text-[#2B2F36] leading-snug"
+              class="font-serif-jp text-2xl sm:text-[1.7rem] font-bold text-[var(--ink-sumi)] leading-snug"
             >
               朔風払葉（きたかぜこのはをはらう）
             </h1>
-            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#5C616B]">
-              <span id="portal-season-pill" class="px-2.5 py-0.5 rounded-full bg-[#EFECE0] text-[#2B2F36] font-medium">
+            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--ink-muted)]">
+              <span id="portal-season-pill" class="px-2.5 py-0.5 rounded-full bg-[var(--badge-bg)] text-[var(--ink-sumi)] font-medium">
                 厳冬（底冷えと静寂）
               </span>
-              <span id="portal-kasane-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F6F6EE] border border-[#E3E0D2]">
+              <span id="portal-kasane-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-washi-soft)] border border-[var(--border-subtle)]">
                 <span id="portal-kasane-dot" class="w-2.5 h-2.5 rounded-full inline-block border border-black/10"></span>
                 <span id="portal-kasane-name">襲：朽葉・墨染</span>
               </span>
             </div>
           </div>
 
-          <p id="portal-kou-essay" class="text-sm leading-relaxed text-[#3A3F47]">
+          <p id="portal-kou-essay" class="text-sm leading-relaxed text-[var(--ink-soft)]">
             比叡おろしの北風が名残の紅葉を払い、苔の上に美しい「敷き紅葉」を描く頃。朝の空気は凛と冷え込み、湯気の立つ出汁が恋しくなります。
           </p>
 
-          <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#ECE9DA]">
-            <div class="text-xs text-[#6B707A]">
-              <span id="portal-shun-prefix" class="font-medium text-[#5C616B]">旬の気配：</span>
+          <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--border-soft)]">
+            <div class="text-xs text-[var(--ink-soft2)]">
+              <span id="portal-shun-prefix" class="font-medium text-[var(--ink-muted)]">旬の気配：</span>
               <span id="portal-shun-text">聖護院かぶら, 堀川ごぼう, 湯豆腐, 敷き紅葉</span>
             </div>
             <button
               type="button"
               id="portal-open-today-btn"
-              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2B2F36] hover:bg-[#3E444E] text-[#F7F7F0] text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--ink-sumi)] hover:bg-[var(--hover-ink)] text-[var(--on-ink)] text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer"
             >
               <span id="portal-open-today-label">今の過ごし方をひらく</span>
               <span aria-hidden="true">→</span>
@@ -132,10 +141,10 @@
       <!-- 暦セレクター（主軸：今日 / 日付指定 / 8つの季節） -->
       <div class="washi-card p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <h2 id="calendar-selector-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+          <h2 id="calendar-selector-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
             暦・季節からたどる
           </h2>
-          <span id="calendar-selector-hint" class="text-xs text-[#6B707A]">
+          <span id="calendar-selector-hint" class="text-xs text-[var(--ink-soft2)]">
             72候・96行事・80体験
           </span>
         </div>
@@ -144,31 +153,31 @@
           <button
             type="button"
             id="btn-go-today"
-            class="flex items-center justify-between p-3.5 rounded-xl border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] transition-colors text-left cursor-pointer"
+            class="flex items-center justify-between p-3.5 rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] transition-colors text-left cursor-pointer"
           >
             <div>
-              <div id="btn-today-title" class="text-sm font-semibold text-[#2B2F36]">今日の京都を見る</div>
-              <div id="btn-today-sub" class="text-xs text-[#6B707A] mt-0.5">本日（11月29日）の72候から開く</div>
+              <div id="btn-today-title" class="text-sm font-semibold text-[var(--ink-sumi)]">今日の京都を見る</div>
+              <div id="btn-today-sub" class="text-xs text-[var(--ink-soft2)] mt-0.5">本日（11月29日）の72候から開く</div>
             </div>
-            <span class="text-[#7A5810] text-sm font-semibold">→</span>
+            <span class="text-[var(--accent-kincha)] text-sm font-semibold">→</span>
           </button>
 
-          <div class="flex items-center gap-2 p-2.5 rounded-xl border border-[#DCD9CA] bg-[#FAF9F3]">
+          <div class="flex items-center gap-2 p-2.5 rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card)]">
             <div class="flex-1 min-w-0">
-              <label for="portal-date-input" id="portal-date-label" class="block text-[11px] text-[#6B707A] mb-0.5">
+              <label for="portal-date-input" id="portal-date-label" class="block text-[11px] text-[var(--ink-soft2)] mb-0.5">
                 予定日を指定して開く
               </label>
               <input
                 type="date"
                 id="portal-date-input"
                 value="2026-11-29"
-                class="w-full text-xs sm:text-sm font-medium text-[#2B2F36] bg-transparent focus:outline-none"
+                class="w-full text-xs sm:text-sm font-medium text-[var(--ink-sumi)] bg-transparent focus:outline-none"
               />
             </div>
             <button
               type="button"
               id="btn-go-date"
-              class="px-3.5 py-2 rounded-lg bg-[#EFECE0] hover:bg-[#E4DEC8] text-[#2B2F36] text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+              class="px-3.5 py-2 rounded-lg bg-[var(--badge-bg)] hover:bg-[var(--badge-bg)] text-[var(--ink-sumi)] text-xs font-semibold transition-colors shrink-0 cursor-pointer"
             >
               <span id="btn-date-go-label">開く</span>
             </button>
@@ -177,7 +186,7 @@
 
         <!-- 8つの季節セレクター -->
         <div class="pt-1 space-y-2">
-          <div id="eight-seasons-label" class="text-xs font-medium text-[#5C616B]">
+          <div id="eight-seasons-label" class="text-xs font-medium text-[var(--ink-muted)]">
             京都の8つの季節から選ぶ
           </div>
           <div id="portal-seasons-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
@@ -187,10 +196,10 @@
       <!-- 逆引き探索：キーワード検索＋カテゴリー別プルダウン（草花・食材・料理・景色・庭園・天候） -->
       <div class="washi-card p-5 sm:p-6 space-y-4">
         <div>
-          <h2 id="reverse-search-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+          <h2 id="reverse-search-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
             気になる旬・情景から逆引きする
           </h2>
-          <p id="reverse-search-desc" class="text-xs text-[#6B707A] mt-0.5">
+          <p id="reverse-search-desc" class="text-xs text-[var(--ink-soft2)] mt-0.5">
             言葉で探すか、草花・食材・料理・景色・庭園・天候のプルダウンから選ぶと、最適な季節へ導きます。
           </p>
         </div>
@@ -202,13 +211,13 @@
               type="search"
               id="portal-search-input"
               placeholder="キーワードを入力（例：苔、新茶、夕焼け、静寂）"
-              class="w-full rounded-xl border border-[#DCD9CA] bg-white px-3.5 py-2.5 text-sm text-[#2B2F36] placeholder:text-[#8E939E] focus:outline-none focus:border-[#7A5810]"
+              class="w-full rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card-elevated)] px-3.5 py-2.5 text-sm text-[var(--ink-sumi)] placeholder:text-[var(--ink-faint)] focus:outline-none focus:border-[var(--accent-kincha)]"
             />
           </div>
           <button
             type="submit"
             id="portal-search-submit"
-            class="px-4 py-2.5 rounded-xl bg-[#2B2F36] hover:bg-[#3E444E] text-[#F7F7F0] text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer"
+            class="px-4 py-2.5 rounded-xl bg-[var(--ink-sumi)] hover:bg-[var(--hover-ink)] text-[var(--on-ink)] text-xs sm:text-sm font-medium transition-colors shrink-0 cursor-pointer"
           >
             探す
           </button>
@@ -217,13 +226,13 @@
         <!-- 6カテゴリーのプルダウン選択（草花・食材・料理・景色・庭園・天候） -->
         <div class="pt-1 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span id="dropdown-pickers-label" class="text-xs font-medium text-[#5C616B]">
+            <span id="dropdown-pickers-label" class="text-xs font-medium text-[var(--ink-muted)]">
               カテゴリー別プルダウンから選ぶ
             </span>
             <button
               type="button"
               id="portal-reset-pickers-btn"
-              class="text-[11px] text-[#7A5810] hover:underline cursor-pointer"
+              class="text-[11px] text-[var(--accent-kincha)] hover:underline cursor-pointer"
             >
               選択をクリア
             </button>
@@ -245,7 +254,7 @@
         <button
           type="button"
           id="back-to-portal-from-almanac"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] text-xs font-medium text-[#2B2F36] transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-xs font-medium text-[var(--ink-sumi)] transition-colors cursor-pointer"
         >
           <span>←</span>
           <span id="back-portal-label-1">入口へ戻る</span>
@@ -255,18 +264,18 @@
           <button
             type="button"
             id="prev-kou-btn"
-            class="px-2.5 py-1.5 rounded-lg border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] text-xs text-[#2B2F36] cursor-pointer"
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-xs text-[var(--ink-sumi)] cursor-pointer"
             title="前の七十二候"
           >
             ‹ <span id="prev-kou-label">前候</span>
           </button>
-          <span id="almanac-date-display" class="px-3 py-1.5 rounded-lg bg-[#EFECE0] text-xs font-semibold text-[#2B2F36]">
+          <span id="almanac-date-display" class="px-3 py-1.5 rounded-lg bg-[var(--badge-bg)] text-xs font-semibold text-[var(--ink-sumi)]">
             11月29日
           </span>
           <button
             type="button"
             id="next-kou-btn"
-            class="px-2.5 py-1.5 rounded-lg border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] text-xs text-[#2B2F36] cursor-pointer"
+            class="px-2.5 py-1.5 rounded-lg border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-xs text-[var(--ink-sumi)] cursor-pointer"
             title="次の七十二候"
           >
             <span id="next-kou-label">次候</span> ›
@@ -279,38 +288,38 @@
         <div id="layer1-kasane-ribbon" class="kasane-ribbon rounded-none"></div>
         <div class="p-5 sm:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="layer1-badge" class="text-xs font-semibold tracking-wider text-[#7A5810]">
+            <span id="layer1-badge" class="text-xs font-semibold tracking-wider text-[var(--accent-kincha)]">
               第1層・歳時記（七十二候）
             </span>
-            <span id="layer1-range-badge" class="text-xs text-[#6B707A]">
+            <span id="layer1-range-badge" class="text-xs text-[var(--ink-soft2)]">
               11月27日〜12月1日頃
             </span>
           </div>
 
-          <div id="layer1-sekki-line" class="text-xs text-[#6B707A]">
+          <div id="layer1-sekki-line" class="text-xs text-[var(--ink-soft2)]">
             二十四節気：小雪（次候）
           </div>
 
-          <h2 id="layer1-kou-title" class="font-serif-jp text-xl sm:text-2xl font-bold text-[#2B2F36] leading-snug">
+          <h2 id="layer1-kou-title" class="font-serif-jp text-xl sm:text-2xl font-bold text-[var(--ink-sumi)] leading-snug">
             朔風払葉（きたかぜこのはをはらう）
           </h2>
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span id="layer1-season-tag" class="px-2.5 py-0.5 rounded-full bg-[#EFECE0] text-[#2B2F36] font-medium">
+            <span id="layer1-season-tag" class="px-2.5 py-0.5 rounded-full bg-[var(--badge-bg)] text-[var(--ink-sumi)] font-medium">
               厳冬（底冷えと静寂）
             </span>
-            <span id="layer1-kasane-tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F6F6EE] border border-[#E3E0D2] text-[#5C616B]">
+            <span id="layer1-kasane-tag" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-washi-soft)] border border-[var(--border-subtle)] text-[var(--ink-muted)]">
               <span id="layer1-kasane-swatch" class="w-2.5 h-2.5 rounded-full inline-block border border-black/10"></span>
               <span id="layer1-kasane-label">朽葉・墨染</span>
             </span>
           </div>
 
-          <p id="layer1-essay" class="text-sm leading-relaxed text-[#3A3F47] pt-1">
+          <p id="layer1-essay" class="text-sm leading-relaxed text-[var(--ink-soft)] pt-1">
             比叡おろしの北風が名残の紅葉を払い、苔の上に美しい「敷き紅葉」を描く頃。朝の空気は凛と冷え込み、湯気の立つ出汁が恋しくなります。
           </p>
 
-          <div class="pt-2 border-t border-[#ECE9DA] text-xs text-[#5C616B]">
-            <span id="layer1-shun-label" class="font-semibold text-[#2B2F36]">この候の旬：</span>
+          <div class="pt-2 border-t border-[var(--border-soft)] text-xs text-[var(--ink-muted)]">
+            <span id="layer1-shun-label" class="font-semibold text-[var(--ink-sumi)]">この候の旬：</span>
             <span id="layer1-shun-value">聖護院かぶら, 堀川ごぼう, 湯豆腐, 敷き紅葉</span>
           </div>
         </div>
@@ -320,14 +329,14 @@
       <section class="space-y-2.5">
         <div class="flex items-baseline justify-between gap-2">
           <div>
-            <h2 id="layer2-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+            <h2 id="layer2-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
               第2層・京都カレンダー
             </h2>
-            <p id="layer2-sub" class="text-xs text-[#6B707A]">
+            <p id="layer2-sub" class="text-xs text-[var(--ink-soft2)]">
               横スクロールでこの時期の行事・花暦を確認できます（日程は公式情報をご確認ください）
             </p>
           </div>
-          <span id="layer2-count" class="text-xs text-[#6B707A] shrink-0">0件</span>
+          <span id="layer2-count" class="text-xs text-[var(--ink-soft2)] shrink-0">0件</span>
         </div>
 
         <div id="layer2-events-row" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
@@ -353,7 +362,7 @@
 
         <!-- 空模様ピル -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="weather-pills">
-          <span id="weather-prefix-label" class="text-[11px] text-[#6B707A] shrink-0 mr-0.5">空模様：</span>
+          <span id="weather-prefix-label" class="text-[11px] text-[var(--ink-soft2)] shrink-0 mr-0.5">空模様：</span>
           <button type="button" data-weather="all" class="weather-pill active px-2.5 py-1 text-[11px] shrink-0">
             指定なし
           </button>
@@ -375,10 +384,10 @@
       <!-- 第3層：時節の体験・行動カード一覧 -->
       <section class="space-y-3 pt-1">
         <div class="flex items-baseline justify-between gap-2">
-          <h2 id="layer3-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+          <h2 id="layer3-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
             第3層・時節の過ごし方
           </h2>
-          <span id="layer3-count" class="text-xs text-[#6B707A]">0件</span>
+          <span id="layer3-count" class="text-xs text-[var(--ink-soft2)]">0件</span>
         </div>
 
         <div id="layer3-cards-list" class="space-y-3"></div>
@@ -394,13 +403,13 @@
         <button
           type="button"
           id="back-to-portal-from-search"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] text-xs font-medium text-[#2B2F36] transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-xs font-medium text-[var(--ink-sumi)] transition-colors cursor-pointer"
         >
           <span>←</span>
           <span id="back-portal-label-2">入口へ戻る</span>
         </button>
 
-        <span id="search-result-badge" class="text-xs text-[#6B707A]">検索結果</span>
+        <span id="search-result-badge" class="text-xs text-[var(--ink-soft2)]">検索結果</span>
       </div>
 
       <!-- 検索ビュー内でも再検索＆6プルダウン変更が可能 -->
@@ -410,12 +419,12 @@
             type="search"
             id="search-view-input"
             placeholder="キーワードを入力"
-            class="flex-1 rounded-xl border border-[#DCD9CA] bg-white px-3.5 py-2 text-sm text-[#2B2F36] focus:outline-none focus:border-[#7A5810]"
+            class="flex-1 rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card-elevated)] px-3.5 py-2 text-sm text-[var(--ink-sumi)] focus:outline-none focus:border-[var(--accent-kincha)]"
           />
           <button
             type="submit"
             id="search-view-submit"
-            class="px-4 py-2 rounded-xl bg-[#2B2F36] hover:bg-[#3E444E] text-[#F7F7F0] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-[var(--ink-sumi)] hover:bg-[var(--hover-ink)] text-[var(--on-ink)] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
           >
             再検索
           </button>
@@ -429,7 +438,7 @@
 
       <!-- 行動カード検索結果 -->
       <div class="space-y-3">
-        <h2 id="search-cards-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+        <h2 id="search-cards-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
           見つけた過ごし方・旬のカード
         </h2>
         <div id="search-cards-list" class="space-y-3"></div>
@@ -437,7 +446,7 @@
 
       <!-- 行事検索結果 -->
       <div class="space-y-3 pt-2">
-        <h2 id="search-events-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36]">
+        <h2 id="search-events-heading" class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)]">
           関連する京都カレンダー行事
         </h2>
         <div id="search-events-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -447,13 +456,13 @@
   </main>
 
   <!-- フッター：控えめなExcelデータ反映導線（運用者向け） -->
-  <footer class="border-t border-[#DCD9CA] bg-[#E8E9DF]/80 mt-10">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6B707A]">
+  <footer class="border-t border-[var(--border-washi)] bg-[var(--bg-washi-soft)]/80 mt-10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--ink-soft2)]">
       <div>
         <div id="footer-note-text">
           行事の日程・公開情報は例年実績をもとにしています。お出かけ前に公式情報をご確認ください。
         </div>
-        <div id="footer-source-status" class="text-[11px] text-[#7B808A] mt-0.5">
+        <div id="footer-source-status" class="text-[11px] text-[var(--ink-subtle)] mt-0.5">
           内蔵データ（8季節・72候・96行事・80カード）を表示中
         </div>
       </div>
@@ -468,14 +477,14 @@
         <button
           type="button"
           id="excel-load-btn"
-          class="px-3 py-1.5 rounded-lg border border-[#CFCBB9] bg-[#FAF9F3] hover:border-[#7A5810] text-[11px] font-medium text-[#5C616B] hover:text-[#2B2F36] transition-colors cursor-pointer"
+          class="px-3 py-1.5 rounded-lg border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] transition-colors cursor-pointer"
         >
           <span id="excel-btn-label">Excelデータを反映</span>
         </button>
         <button
           type="button"
           id="excel-reset-btn"
-          class="hidden px-2.5 py-1.5 rounded-lg border border-[#CFCBB9] bg-transparent text-[11px] text-[#6B707A] hover:text-[#2B2F36] cursor-pointer"
+          class="hidden px-2.5 py-1.5 rounded-lg border border-[var(--border-washi)] bg-transparent text-[11px] text-[var(--ink-soft2)] hover:text-[var(--ink-sumi)] cursor-pointer"
         >
           <span id="excel-reset-label">初期データに戻す</span>
         </button>
@@ -489,9 +498,9 @@
   <div id="detail-sheet-backdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div class="sheet-panel" id="detail-sheet-panel">
       <div id="sheet-kasane-ribbon" class="kasane-ribbon rounded-none"></div>
-      <div class="px-5 pt-2.5 pb-2 flex items-center justify-between border-b border-[#ECE9DA]">
-        <div class="w-10 h-1 rounded-full bg-[#D5D1C1] mx-auto sm:hidden"></div>
-        <div class="hidden sm:flex items-center gap-2 text-xs text-[#6B707A]">
+      <div class="px-5 pt-2.5 pb-2 flex items-center justify-between border-b border-[var(--border-soft)]">
+        <div class="w-10 h-1 rounded-full bg-[var(--border-washi)] mx-auto sm:hidden"></div>
+        <div class="hidden sm:flex items-center gap-2 text-xs text-[var(--ink-soft2)]">
           <span id="sheet-card-id" class="font-mono">AC001</span>
           <span>·</span>
           <span id="sheet-season-label">早春</span>
@@ -499,7 +508,7 @@
         <button
           type="button"
           id="close-sheet-btn"
-          class="px-2.5 py-1 rounded-full text-xs text-[#5C616B] hover:bg-[#EFECE0] hover:text-[#2B2F36] transition-colors cursor-pointer"
+          class="px-2.5 py-1 rounded-full text-xs text-[var(--ink-muted)] hover:bg-[var(--badge-bg)] hover:text-[var(--ink-sumi)] transition-colors cursor-pointer"
         >
           <span id="close-sheet-label">閉じる ✕</span>
         </button>
@@ -508,20 +517,20 @@
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
         <div class="flex flex-wrap items-center gap-2">
           <span id="sheet-kanji-seal" class="kanji-seal">観</span>
-          <span id="sheet-vibe-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#EFECE0] text-[#5C616B]">
+          <span id="sheet-vibe-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--badge-bg)] text-[var(--ink-muted)]">
             早春の彩り
           </span>
-          <span id="sheet-peak-badge" class="text-xs text-[#6B707A]">
+          <span id="sheet-peak-badge" class="text-xs text-[var(--ink-soft2)]">
             2月中旬〜3月中旬
           </span>
         </div>
 
-        <h2 id="sheet-title" class="font-serif-jp text-xl sm:text-2xl font-bold text-[#2B2F36] leading-snug">
+        <h2 id="sheet-title" class="font-serif-jp text-xl sm:text-2xl font-bold text-[var(--ink-sumi)] leading-snug">
           カードタイトル
         </h2>
 
         <!-- オプショナル画像枠（image_id がある時のみ表示・SVGフォールバック付） -->
-        <div id="sheet-optional-media" class="hidden rounded-2xl overflow-hidden border border-[#E2DFD0] bg-[#F3F2E8]">
+        <div id="sheet-optional-media" class="hidden rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-washi-soft)]">
           <img
             id="sheet-optional-img"
             src=""
@@ -530,39 +539,39 @@
           />
         </div>
 
-        <p id="sheet-body" class="text-sm leading-relaxed text-[#3A3F47]"></p>
+        <p id="sheet-body" class="text-sm leading-relaxed text-[var(--ink-soft)]"></p>
 
         <!-- 五感のレンズ（Sensory Cue） -->
-        <div class="rounded-2xl bg-[#F4F3E8] border border-[#E3DFCE] p-4 space-y-1.5">
-          <div id="sheet-sensory-heading" class="text-xs font-bold tracking-wider text-[#7A5810]">
+        <div class="rounded-2xl bg-[var(--bg-washi-soft)] border border-[var(--border-soft)] p-4 space-y-1.5">
+          <div id="sheet-sensory-heading" class="text-xs font-bold tracking-wider text-[var(--accent-kincha)]">
             五感のレンズ（現地の気配）
           </div>
-          <p id="sheet-sensory-text" class="text-sm leading-relaxed text-[#2B2F36]"></p>
+          <p id="sheet-sensory-text" class="text-sm leading-relaxed text-[var(--ink-sumi)]"></p>
         </div>
 
         <!-- 作法の翻訳（Etiquette Note） -->
-        <div id="sheet-etiquette-box" class="rounded-2xl bg-[#FAF9F3] border border-[#E6E3D5] p-4 space-y-1">
-          <div id="sheet-etiquette-heading" class="text-xs font-semibold text-[#5C616B]">
+        <div id="sheet-etiquette-box" class="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-soft)] p-4 space-y-1">
+          <div id="sheet-etiquette-heading" class="text-xs font-semibold text-[var(--ink-muted)]">
             空間に溶け込む所作
           </div>
-          <p id="sheet-etiquette-text" class="text-xs sm:text-sm leading-relaxed text-[#4A4F58]"></p>
+          <p id="sheet-etiquette-text" class="text-xs sm:text-sm leading-relaxed text-[var(--ink-soft)]"></p>
         </div>
 
         <!-- ゆかりの場所・時期への導線 -->
-        <div class="pt-2 border-t border-[#ECE9DA] space-y-3">
-          <div id="sheet-spots-line" class="text-xs text-[#5C616B]"></div>
+        <div class="pt-2 border-t border-[var(--border-soft)] space-y-3">
+          <div id="sheet-spots-line" class="text-xs text-[var(--ink-muted)]"></div>
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
               id="sheet-jump-season-btn"
-              class="px-3.5 py-2 rounded-xl bg-[#2B2F36] hover:bg-[#3E444E] text-[#F7F7F0] text-xs font-medium transition-colors cursor-pointer"
+              class="px-3.5 py-2 rounded-xl bg-[var(--ink-sumi)] hover:bg-[var(--hover-ink)] text-[var(--on-ink)] text-xs font-medium transition-colors cursor-pointer"
             >
               <span id="sheet-jump-season-label">この季節の3層ビューを見る →</span>
             </button>
             <button
               type="button"
               id="sheet-copy-link-btn"
-              class="px-3.5 py-2 rounded-xl border border-[#DCD9CA] bg-white hover:border-[#7A5810] text-xs font-medium text-[#2B2F36] transition-colors cursor-pointer"
+              class="px-3.5 py-2 rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card-elevated)] hover:border-[var(--accent-kincha)] text-xs font-medium text-[var(--ink-sumi)] transition-colors cursor-pointer"
             >
               <span id="sheet-copy-link-label">この過ごし方を共有</span>
             </button>
@@ -853,8 +862,22 @@
       '観': { ja: '観る', en: 'Appreciate' },
       '味': { ja: '味わう', en: 'Taste' },
       '歩': { ja: '歩く', en: 'Stroll' },
-      '調': { ja: '調える', en: 'Feel' }
+      '調': { ja: '調える', en: 'Feel' },
+      '鑑': { ja: '鑑', en: 'Appreciate' },
+      '感': { ja: '感', en: 'Feel' }
     };
+
+    // 第3層カードの漢字シール表示（観る→鑑、味わう→味、歩く→歩、調える→感）
+    const ACTION_KANJI_DISPLAY = {
+      '観る': '鑑',
+      '味わう': '味',
+      '歩く': '歩',
+      '調える': '感'
+    };
+
+    function actionKanjiSeal(category) {
+      return ACTION_KANJI_DISPLAY[String(category || '').trim()] || String(category || '');
+    }
 
     // プルダウン式6カテゴリー定義（草花・食材・料理・景色・庭園・天候）
     const PICKER_CATEGORIES = [
@@ -1083,6 +1106,7 @@
 
     const state = {
       lang: 'ja',
+      theme: 'auto', // 'auto' | 'light' | 'dark'
       view: 'portal', // 'portal' | 'almanac' | 'search'
       selectedDate: '2026-11-29',
       selectedKouId: 'K59',
@@ -1110,6 +1134,32 @@
     // =======================================================
     // 2. ユーティリティ・暦計算・カラー適用
     // =======================================================
+    // 表示モード（auto / light / dark）: Kyoto-Strata準拠の3段階切替
+    const THEME_LABELS = { auto: 'AUTO', light: 'LITE', dark: 'DARK' };
+
+    function isDarkTheme() {
+      return state.theme === 'dark' ||
+        (state.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+
+    function applyTheme() {
+      if (state.theme === 'auto') {
+        delete document.documentElement.dataset.theme;
+      } else {
+        document.documentElement.dataset.theme = state.theme;
+      }
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = THEME_LABELS[state.theme];
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDarkTheme() ? '#101226' : '#EEEFE6');
+    }
+
+    function cycleTheme() {
+      state.theme = state.theme === 'auto' ? 'light' : state.theme === 'light' ? 'dark' : 'auto';
+      try { localStorage.setItem('kaq-theme', state.theme); } catch (e) { /* private mode */ }
+      applyTheme();
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast-notice');
       if (!el) return;
@@ -1253,11 +1303,11 @@
       const safeTitle = String(titleText || 'Kyoto').slice(0, 26).replace(/[<>&"]/g, '');
       const safeSub = String(subtitleText || 'Seasonal Note').slice(0, 32).replace(/[<>&"]/g, '');
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
-        <rect width="800" height="420" fill="#F2F1E6"/>
-        <rect x="24" y="24" width="752" height="372" rx="18" fill="#FAF9F3" stroke="#DCD9CA" stroke-width="2"/>
-        <rect x="24" y="24" width="752" height="10" rx="5" fill="#7A5810"/>
-        <text x="400" y="185" text-anchor="middle" font-family="Noto Serif JP, serif" font-size="28" font-weight="600" fill="#2B2F36">${safeTitle}</text>
-        <text x="400" y="228" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="16" fill="#6B707A">${safeSub}</text>
+        <rect width="800" height="420" fill="var(--bg-washi-soft)"/>
+        <rect x="24" y="24" width="752" height="372" rx="18" fill="var(--bg-card)" stroke="var(--border-washi)" stroke-width="2"/>
+        <rect x="24" y="24" width="752" height="10" rx="5" fill="var(--accent-kincha)"/>
+        <text x="400" y="185" text-anchor="middle" font-family="Noto Serif JP, serif" font-size="28" font-weight="600" fill="var(--ink-sumi)">${safeTitle}</text>
+        <text x="400" y="228" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="16" fill="var(--ink-soft2)">${safeSub}</text>
       </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
@@ -1289,11 +1339,11 @@
       const jaBtn = document.getElementById('lang-ja-btn');
       const enBtn = document.getElementById('lang-en-btn');
       if (state.lang === 'ja') {
-        jaBtn.className = 'px-3 py-1 rounded-full text-xs font-medium transition-colors bg-[#2B2F36] text-[#F7F7F0] cursor-pointer';
-        enBtn.className = 'px-3 py-1 rounded-full text-xs font-medium transition-colors text-[#5C616B] hover:text-[#2B2F36] cursor-pointer';
+        jaBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors bg-[var(--ink-sumi)] text-[var(--on-ink)] cursor-pointer';
+        enBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] cursor-pointer';
       } else {
-        enBtn.className = 'px-3 py-1 rounded-full text-xs font-medium transition-colors bg-[#2B2F36] text-[#F7F7F0] cursor-pointer';
-        jaBtn.className = 'px-3 py-1 rounded-full text-xs font-medium transition-colors text-[#5C616B] hover:text-[#2B2F36] cursor-pointer';
+        enBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors bg-[var(--ink-sumi)] text-[var(--on-ink)] cursor-pointer';
+        jaBtn.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] cursor-pointer';
       }
 
       document.getElementById('footer-note-text').textContent = c.footerNote;
@@ -1396,11 +1446,11 @@
           <button
             type="button"
             data-season-id="${s.season_id}"
-            class="p-3 rounded-xl border border-[#DCD9CA] bg-[#FAF9F3] hover:border-[#7A5810] transition-colors text-left cursor-pointer flex flex-col justify-between gap-1.5"
+            class="p-3 rounded-xl border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] transition-colors text-left cursor-pointer flex flex-col justify-between gap-1.5"
           >
             <div class="w-full h-1.5 rounded-full" style="background: linear-gradient(90deg, ${s.color_top_hex}, ${s.color_bottom_hex});"></div>
-            <div class="text-xs font-semibold text-[#2B2F36] leading-snug">${sName}</div>
-            <div class="text-[10px] text-[#6B707A]">${sPeriod}</div>
+            <div class="text-xs font-semibold text-[var(--ink-sumi)] leading-snug">${sName}</div>
+            <div class="text-[10px] text-[var(--ink-soft2)]">${sPeriod}</div>
           </button>
         `;
       }).join('');
@@ -1489,36 +1539,36 @@
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="kanji-seal">${card.action_category}</span>
-              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFECE0] text-[#5C616B]">
+              <span class="kanji-seal">${actionKanjiSeal(card.action_category)}</span>
+              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--badge-bg)] text-[var(--ink-muted)]">
                 ${vibe}
               </span>
             </div>
-            <span class="text-[11px] text-[#6B707A]">
+            <span class="text-[11px] text-[var(--ink-soft2)]">
               ${timeLabel} · ${peak}
             </span>
           </div>
 
-          <h3 class="font-serif-jp text-base sm:text-lg font-bold text-[#2B2F36] leading-snug">
+          <h3 class="font-serif-jp text-base sm:text-lg font-bold text-[var(--ink-sumi)] leading-snug">
             ${title}
           </h3>
 
-          <p class="text-xs sm:text-sm text-[#4A4F58] leading-relaxed line-clamp-2">
+          <p class="text-xs sm:text-sm text-[var(--ink-soft)] leading-relaxed line-clamp-2">
             ${bodyPreview}
           </p>
 
-          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B707A]">
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-soft2)]">
             <span>${c.areaPrefix}${card.area_dispersion || ''}</span>
             ${showSeasonJump ? `
               <button
                 type="button"
                 data-jump-season="${card.season_id}"
-                class="text-[#7A5810] font-semibold hover:underline cursor-pointer"
+                class="text-[var(--accent-kincha)] font-semibold hover:underline cursor-pointer"
               >
                 ${c.jumpSeasonPrefix}${seasonLabel} →
               </button>
             ` : `
-              <span class="text-[#7A5810] font-medium">${state.lang === 'ja' ? '詳しく読む →' : 'Read more →'}</span>
+              <span class="text-[var(--accent-kincha)] font-medium">${state.lang === 'ja' ? '詳しく読む →' : 'Read more →'}</span>
             `}
           </div>
         </article>
@@ -1589,7 +1639,7 @@
 
       const eventsRow = document.getElementById('layer2-events-row');
       if (matchedEvents.length === 0) {
-        eventsRow.innerHTML = `<div class="washi-card p-4 text-xs text-[#6B707A] w-full">${c.noEventsMsg}</div>`;
+        eventsRow.innerHTML = `<div class="washi-card p-4 text-xs text-[var(--ink-soft2)] w-full">${c.noEventsMsg}</div>`;
       } else {
         eventsRow.innerHTML = matchedEvents.map(ev => {
           const evName = state.lang === 'ja' ? ev.event_name_ja : ev.event_name_en;
@@ -1600,25 +1650,25 @@
           return `
             <div class="washi-card p-4 w-72 sm:w-80 shrink-0 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-[11px] text-[#7A5810] font-medium">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-[var(--accent-kincha)] font-medium">
                   <span>${ev.event_type || 'Calendar'}</span>
                   <span>${evDate}</span>
                 </div>
-                <h3 class="font-serif-jp text-sm sm:text-base font-bold text-[#2B2F36] leading-snug">
+                <h3 class="font-serif-jp text-sm sm:text-base font-bold text-[var(--ink-sumi)] leading-snug">
                   ${evName}
                 </h3>
-                <div class="text-[11px] text-[#6B707A]">${evVenue}</div>
-                <p class="text-xs text-[#4A4F58] leading-relaxed line-clamp-3 pt-0.5">
+                <div class="text-[11px] text-[var(--ink-soft2)]">${evVenue}</div>
+                <p class="text-xs text-[var(--ink-soft)] leading-relaxed line-clamp-3 pt-0.5">
                   ${evOrigin}
                 </p>
               </div>
-              <div class="pt-2 border-t border-[#ECE9DA] flex items-center justify-between text-xs">
-                <span class="text-[11px] text-[#7B808A]">${ev.verification_status || ''}</span>
+              <div class="pt-2 border-t border-[var(--border-soft)] flex items-center justify-between text-xs">
+                <span class="text-[11px] text-[var(--ink-subtle)]">${ev.verification_status || ''}</span>
                 <a
                   href="${safeUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-[#7A5810] font-semibold hover:underline"
+                  class="text-[var(--accent-kincha)] font-semibold hover:underline"
                 >
                   ${c.officialLink}
                 </a>
@@ -1643,7 +1693,7 @@
 
       const cardsListEl = document.getElementById('layer3-cards-list');
       if (filteredCards.length === 0) {
-        cardsListEl.innerHTML = `<div class="washi-card p-6 text-center text-sm text-[#6B707A]">${c.noCardsMsg}</div>`;
+        cardsListEl.innerHTML = `<div class="washi-card p-6 text-center text-sm text-[var(--ink-soft2)]">${c.noCardsMsg}</div>`;
       } else {
         cardsListEl.innerHTML = filteredCards.map(card => renderActionCardHtml(card, false)).join('');
         bindCardListEvents(cardsListEl);
@@ -1731,7 +1781,7 @@
             <button
               type="button"
               data-jump-season="${sid}"
-              class="px-3 py-1.5 rounded-full border border-[#7A5810]/40 bg-[#FAF9F3] hover:bg-[#EFECE0] text-xs font-medium text-[#7A5810] cursor-pointer"
+              class="px-3 py-1.5 rounded-full border border-[var(--accent-kincha-border)] bg-[var(--bg-card)] hover:bg-[var(--badge-bg)] text-xs font-medium text-[var(--accent-kincha)] cursor-pointer"
             >
               ${c.jumpSeasonPrefix}${sLabel} →
             </button>
@@ -1748,7 +1798,7 @@
 
       const cardsEl = document.getElementById('search-cards-list');
       if (res.cards.length === 0) {
-        cardsEl.innerHTML = `<div class="washi-card p-6 text-center text-sm text-[#6B707A]">${c.noSearchMsg}</div>`;
+        cardsEl.innerHTML = `<div class="washi-card p-6 text-center text-sm text-[var(--ink-soft2)]">${c.noSearchMsg}</div>`;
       } else {
         cardsEl.innerHTML = res.cards.map(card => renderActionCardHtml(card, true)).join('');
         bindCardListEvents(cardsEl);
@@ -1756,7 +1806,7 @@
 
       const eventsEl = document.getElementById('search-events-list');
       if (res.events.length === 0) {
-        eventsEl.innerHTML = `<div class="washi-card p-4 text-xs text-[#6B707A] col-span-full">${c.noEventsMsg}</div>`;
+        eventsEl.innerHTML = `<div class="washi-card p-4 text-xs text-[var(--ink-soft2)] col-span-full">${c.noEventsMsg}</div>`;
       } else {
         eventsEl.innerHTML = res.events.map(ev => {
           const evName = state.lang === 'ja' ? ev.event_name_ja : ev.event_name_en;
@@ -1767,20 +1817,20 @@
           return `
             <div class="washi-card p-4 flex flex-col justify-between gap-2.5">
               <div class="space-y-1">
-                <div class="text-[11px] text-[#7A5810] font-medium">${evDate} · ${ev.event_type || ''}</div>
-                <h3 class="font-serif-jp text-sm sm:text-base font-bold text-[#2B2F36]">${evName}</h3>
-                <div class="text-[11px] text-[#6B707A]">${evVenue}</div>
-                <p class="text-xs text-[#4A4F58] leading-relaxed pt-0.5">${evOrigin}</p>
+                <div class="text-[11px] text-[var(--accent-kincha)] font-medium">${evDate} · ${ev.event_type || ''}</div>
+                <h3 class="font-serif-jp text-sm sm:text-base font-bold text-[var(--ink-sumi)]">${evName}</h3>
+                <div class="text-[11px] text-[var(--ink-soft2)]">${evVenue}</div>
+                <p class="text-xs text-[var(--ink-soft)] leading-relaxed pt-0.5">${evOrigin}</p>
               </div>
-              <div class="pt-2 border-t border-[#ECE9DA] flex items-center justify-between text-xs">
+              <div class="pt-2 border-t border-[var(--border-soft)] flex items-center justify-between text-xs">
                 <button
                   type="button"
                   data-jump-season="${ev.season_id}"
-                  class="text-[#5C616B] hover:text-[#2B2F36] underline cursor-pointer"
+                  class="text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] underline cursor-pointer"
                 >
                   ${state.lang === 'ja' ? 'この季節を見る' : 'Season View'}
                 </button>
-                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[#7A5810] font-semibold hover:underline">
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--accent-kincha)] font-semibold hover:underline">
                   ${c.officialLink}
                 </a>
               </div>
@@ -1814,7 +1864,7 @@
       document.getElementById('sheet-season-label').textContent =
         state.lang === 'ja' ? season.season_name_ja : season.season_name_en;
       document.getElementById('close-sheet-label').textContent = c.closeSheet;
-      document.getElementById('sheet-kanji-seal').textContent = card.action_category;
+      document.getElementById('sheet-kanji-seal').textContent = actionKanjiSeal(card.action_category);
       document.getElementById('sheet-vibe-badge').textContent = vibe;
       document.getElementById('sheet-peak-badge').textContent = `${c.peakPrefix}${peak}`;
       document.getElementById('sheet-title').textContent = title;
@@ -2037,6 +2087,16 @@
     // 5. イベントリスナー登録
     // =======================================================
     document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('kaq-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto') {
+          state.theme = savedTheme;
+        }
+      } catch (e) { /* private mode */ }
+      applyTheme();
+      document.getElementById('theme-toggle-btn').addEventListener('click', cycleTheme);
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
       document.getElementById('brand-home-btn').addEventListener('click', () => switchView('portal'));
       document.getElementById('lang-ja-btn').addEventListener('click', () => {
         state.lang = 'ja';

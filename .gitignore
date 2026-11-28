@@ -1,0 +1,32 @@
+# OS / Finder / Explorer
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary / Backup / Log files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build artifacts
+node_modules/
+dist/
+build/
+.cache/
+
+# Editor / IDE
+.vscode/
+.idea/

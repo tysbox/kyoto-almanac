@@ -1,0 +1,274 @@
+/* =========================================================
+   「旬巡」京歳時記 — Kyoto Almanac Quest Stylesheet
+   和紙背景・墨色・金茶・襲の色目・カード・ボトムシート・レスポンシブ仕様
+   ========================================================= */
+
+/* 1. カラー・和紙・襲の色目・レイアウトトークン */
+:root {
+  --bg-washi: #EEEFE6;
+  --bg-washi-soft: #F6F6EE;
+  --bg-card: #FAF9F3;
+  --bg-card-elevated: #FFFFFF;
+
+  --ink-sumi: #2B2F36;
+  --ink-muted: #5C616B;
+  --ink-subtle: #7B808A;
+
+  --accent-kincha: #7A5810;
+  --accent-kincha-soft: rgba(122, 88, 16, 0.10);
+
+  --border-washi: #DCD9CA;
+  --border-subtle: #E7E5D8;
+
+  /* 季節・七十二候に応じて JS から動的に更新される襲の色目 */
+  --kasane-top: #7A5810;
+  --kasane-bottom: #4A5568;
+  --kasane-text-on-band: #FFFFFF;
+
+  /* レスポンシブ幅トークン */
+  --layout-max-width: 48rem; /* Tailwind max-w-3xl (768px) */
+  --sheet-max-width: 680px;
+}
+
+/* 2. ベース・和紙背景・書体 */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-washi);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(122, 88, 16, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 85% 22%, rgba(74, 107, 83, 0.04) 0%, transparent 45%),
+    linear-gradient(180deg, #F3F4EC 0%, var(--bg-washi) 45%, #E9EAE0 100%);
+  color: var(--ink-sumi);
+  font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-serif-jp {
+  font-family: 'Noto Serif JP', Georgia, 'Times New Roman', serif;
+}
+
+/* 3. 襲（かさね）の色目グラデーション */
+.kasane-top-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--kasane-top) 0%, var(--kasane-bottom) 100%);
+  transition: background 0.4s ease;
+}
+
+.kasane-ribbon {
+  height: 6px;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--kasane-top) 0%, var(--kasane-bottom) 100%);
+  transition: background 0.4s ease;
+}
+
+.kasane-ribbon.rounded-none {
+  border-radius: 0;
+}
+
+.kasane-left-rail {
+  position: relative;
+}
+
+.kasane-left-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--kasane-top) 0%, var(--kasane-bottom) 100%);
+  transition: background 0.35s ease;
+}
+
+/* 4. 和紙カード枠・漢字印 */
+.washi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(43, 47, 54, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.washi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43, 47, 54, 0.065);
+  border-color: rgba(122, 88, 16, 0.35);
+}
+
+.kanji-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 1px solid rgba(122, 88, 16, 0.28);
+  background-color: #FAF8F0;
+  color: var(--accent-kincha);
+  flex-shrink: 0;
+}
+
+/* 5. スティッキーフィルターバー・ピル・セレクト */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sticky-filter-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 25;
+  background: rgba(238, 239, 230, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-washi);
+}
+
+.pill-btn {
+  border-radius: 9999px;
+  border: 1px solid var(--border-washi);
+  background-color: var(--bg-card);
+  color: var(--ink-muted);
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  border-color: rgba(122, 88, 16, 0.45);
+  color: var(--ink-sumi);
+}
+
+.pill-btn.active {
+  background-color: var(--ink-sumi);
+  border-color: var(--ink-sumi);
+  color: #F7F7F0;
+  font-weight: 600;
+}
+
+.weather-pill {
+  border-radius: 9999px;
+  border: 1px solid var(--border-washi);
+  background-color: var(--bg-washi-soft);
+  color: var(--ink-muted);
+  transition: all 0.16s ease;
+  cursor: pointer;
+}
+
+.weather-pill.active {
+  background-color: var(--accent-kincha-soft);
+  border-color: var(--accent-kincha);
+  color: var(--accent-kincha);
+  font-weight: 600;
+}
+
+.picker-select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border-washi);
+  background-color: var(--bg-card-elevated);
+  color: var(--ink-sumi);
+  font-size: 0.82rem;
+  padding: 0.55rem 0.7rem;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.picker-select:focus {
+  border-color: var(--accent-kincha);
+  box-shadow: 0 0 0 3px rgba(122, 88, 16, 0.12);
+}
+
+/* 6. 行動詳細ボトムシート（モバイルボトムシート / デスクトップ中央モーダル） */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(28, 31, 36, 0.46);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: var(--sheet-max-width);
+  max-height: 90vh;
+  background: var(--bg-card);
+  border: 1px solid var(--border-washi);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -10px 40px rgba(20, 24, 30, 0.18);
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .sheet-backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .sheet-panel {
+    border-radius: 20px;
+    transform: translateY(18px) scale(0.985);
+    box-shadow: 0 20px 50px rgba(20, 24, 30, 0.2);
+  }
+}
+
+.sheet-backdrop.open .sheet-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* 7. 通知トースト */
+.toast-notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  z-index: 80;
+  background: var(--ink-sumi);
+  color: #F7F7F0;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  max-width: 92vw;
+  text-align: center;
+}
+
+.toast-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

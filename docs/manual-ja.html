@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マニュアル — 「旬巡」京歳時記</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0; padding: 2rem 1.25rem 4rem;
+      max-width: 46rem; margin-inline: auto;
+      font-family: 'Noto Sans JP', -apple-system, sans-serif;
+      line-height: 1.8; color: #2B2F36; background: #EEEFE6;
+    }
+    h1 { font-family: 'Noto Serif JP', serif; border-bottom: 3px double #7A5810; padding-bottom: .5rem; }
+    h2 { font-family: 'Noto Serif JP', serif; margin-top: 2rem; color: #7A5810; }
+    code { background: rgba(122,88,16,.1); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+    pre { background: rgba(43,47,54,.06); padding: .8rem 1rem; border-radius: 8px; overflow-x: auto; }
+    a { color: #7A5810; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #101226; color: #E7E5EF; }
+      h1 { border-color: #E0BB68; } h2 { color: #E0BB68; } a { color: #E0BB68; }
+      code { background: rgba(224,187,104,.15); }
+      pre { background: rgba(255,255,255,.06); }
+    }
+  </style>
+</head>
+<body>
+  <h1>「旬巡」京歳時記 — マニュアル</h1>
+  <p>バージョン 1.0（2026-11-29）／ <a href="manual-en.html">English</a></p>
+
+  <p>京都の季節を「七十二候・京都カレンダー・時節の過ごし方」の3層で巡る、日英バイリンガル対応の静的Webアプリです。ビルド不要で、HTMLファイルをブラウザで開くだけで動作します。</p>
+
+  <h2>1. 起動方法</h2>
+  <h3>方法1: HTMLファイルを直接開く</h3>
+  <p><code>kyoto_almanac_quest.html</code> をダブルクリックするか、ブラウザへドラッグ＆ドロップします（<code>styles/almanac.css</code> は相対パスで読み込むため、フォルダ構成のまま開いてください）。</p>
+  <h3>方法2: ローカルHTTPサーバー（推奨）</h3>
+  <pre>cd "Kyoto Almanac Quest"
+python3 -m http.server 8000
+# ブラウザで http://localhost:8000/kyoto_almanac_quest.html を開く</pre>
+  <p>スタイル・Webフォントにはインターネット接続（Tailwind CSS / Google Fonts のCDN）が必要です。</p>
+
+  <h2>2. 画面構成</h2>
+  <h3>ヘッダー（常時表示・スティッキー）</h3>
+  <ul>
+    <li><strong>中央上段</strong>: アプリタイトル「旬巡」京歳時記（クリックでポータルへ戻る）</li>
+    <li><strong>その下</strong>: <strong>マニュアル</strong> リンク（このページを新しいタブで開く）</li>
+    <li><strong>最下段 左</strong>: 言語切替 <strong>JP / EN</strong>（全UI・解説・検索が即時切替）</li>
+    <li><strong>最下段 右</strong>: 表示モード切替 <strong>AUTO / LITE / DARK</strong>
+      <ul>
+        <li><code>AUTO</code>: OSのダークモード設定に追従</li>
+        <li><code>LITE</code>: ライト（和紙調）固定</li>
+        <li><code>DARK</code>: ダーク（濃紺＋金茶の配色）固定</li>
+      </ul>
+      選択はブラウザに保存され、次回以降も維持されます。</li>
+  </ul>
+
+  <h3>4つのビュー</h3>
+  <ol>
+    <li><strong>ポータル画面</strong>: 今日の七十二候、日付指定、8季節セレクター、逆引き検索</li>
+    <li><strong>3層統合ビュー</strong>: 第1層（七十二候）・第2層（京都カレンダー横スクロール）・第3層（過ごし方カード）</li>
+    <li><strong>逆引き検索結果ビュー</strong>: キーワード＋6カテゴリープルダウンの横断検索</li>
+    <li><strong>行動詳細ボトムシート</strong>: カードを開いたときの詳細表示</li>
+  </ol>
+
+  <h2>3. 各機能の使い方</h2>
+  <h3>今日の京都を見る</h3>
+  <p>ポータルの「今日の京都を見る」または「今の過ごし方をひらく」で、本日の七十二候を含む3層ビューが開きます。「‹ 前候」「次候 ›」で隣の候へ移動できます。</p>
+  <h3>日付を指定して開く</h3>
+  <p>「予定日を指定して開く」に日付（例: <code>2026-07-24</code>）を入力して「開く」を押すと、その日の七十二候の3層ビューが開きます。</p>
+  <h3>8季節から選ぶ</h3>
+  <p>ポータルの季節ボタン（早春〜厳冬）を押すと、その季節の3層ビューへジャンプします。選択中の季節・候に応じて、画面上部の<strong>襲（かさね）の色目グラデーション</strong>が変化します。</p>
+  <h3>逆引き検索</h3>
+  <ul>
+    <li><strong>キーワード検索</strong>: 「苔」「新茶」「夕焼け」などを入力して「探す」</li>
+    <li><strong>カテゴリープルダウン</strong>: 草花・食材・料理・景色・庭園・天候の6種から選択（「選択をクリア」で解除）</li>
+  </ul>
+  <p>検索結果には「該当カード」「関連行事」と、該当季節へジャンプするボタンが表示されます。</p>
+  <h3>第3層カードのフィルター</h3>
+  <p>3層ビューでは時間帯（すべて／早朝／日中／夕暮れ・夜）と空模様（指定なし／晴・光／雨・潤い／暑・涼／寒・温）でカードを絞り込めます。</p>
+  <h3>行動詳細ボトムシート</h3>
+  <p>カードをクリックすると詳細が開きます。漢字シール（<strong>鑑・味・歩・感</strong>）、五感のレンズ、空間に溶け込む所作、ゆかりの場所、「この季節の3層ビューを見る」「この過ごし方を共有」（テキストをクリップボードにコピー）を含みます。</p>
+
+  <h2>4. データについて</h2>
+  <ul>
+    <li>アプリには <strong>8季節・72候・96行事・80カード</strong> のデータが内蔵されており、そのまま表示されます（フォント等の読み込みにのみインターネット接続を利用します）。</li>
+    <li>マスターデータのExcel（<code>data/master/Shinso_Saijiki_Master_v5_Batch4_Complete80.xlsx</code>）はデータ管理用の資料であり、アプリの表示には直接は使用しません。</li>
+    <li>行事の日程・公開情報は例年実績ベースです。お出かけ前に各カードの「公式情報で確認 ↗」リンクで最新情報をご確認ください。</li>
+  </ul>
+
+  <h2>5. テキストサイズの調整</h2>
+  <p>ヘッダー右端（モード切替の上）の <strong>A+</strong> / <strong>A-</strong> ボタンで、<strong>本文文字のみ</strong>を1段階ずつ拡大・縮小できます（標準 / 拡大 / 縮小 の3段階）。</p>
+  <ul>
+    <li>対象: 本文（段落・箇条書き・ボトムシート内の文章）</li>
+    <li>対象外: タイトル・見出し・ボタン・小さなラベルの大きさは変わりません</li>
+    <li>設定はブラウザに保存され、次回以降も維持されます</li>
+  </ul>
+</body>
+</html>

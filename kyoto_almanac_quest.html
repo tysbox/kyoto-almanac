@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#EEEFE6" />
   <title>旬巡京歳時記 — Kyoto Almanac Quest</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -39,32 +38,63 @@
         </div>
       </button>
 
-      <!-- 下段：両端に小さな言語切替（左）・モード切替（右） -->
-      <div class="w-full flex items-center justify-between">
-        <div class="inline-flex rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] p-0.5">
+      <!-- 下段：左端にマニュアルリンク＋言語切替（縦積み）、右端にモード切替 -->
+      <div class="w-full flex items-end justify-between">
+        <div class="flex flex-col items-start gap-1.5">
+          <a
+            id="manual-link"
+            href="docs/manual-ja.html"
+            target="_blank"
+            rel="noopener"
+            class="px-2 py-0.5 rounded-full text-[10px] font-medium border border-[var(--border-washi)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--accent-kincha)] hover:border-[var(--accent-kincha-border)] transition-colors"
+          >
+            マニュアル
+          </a>
+          <div class="inline-flex rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] p-0.5">
+            <button
+              type="button"
+              id="lang-ja-btn"
+              class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors bg-[var(--ink-sumi)] text-[var(--on-ink)]"
+            >
+              JP
+            </button>
+            <button
+              type="button"
+              id="lang-en-btn"
+              class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)]"
+            >
+              EN
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-1.5">
+          <div class="inline-flex rounded-full border border-[var(--border-washi)] bg-[var(--bg-card)] p-0.5">
+            <button
+              type="button"
+              id="font-inc-btn"
+              class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)]"
+              title="本文を拡大"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              id="font-dec-btn"
+              class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)]"
+              title="本文を縮小"
+            >
+              A-
+            </button>
+          </div>
           <button
             type="button"
-            id="lang-ja-btn"
-            class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors bg-[var(--ink-sumi)] text-[var(--on-ink)]"
+            id="theme-toggle-btn"
+            class="px-2 py-0.5 rounded-full text-[10px] font-medium border border-[var(--border-washi)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] transition-colors"
+            title="表示モード切替 (Auto / Light / Dark)"
           >
-            JP
-          </button>
-          <button
-            type="button"
-            id="lang-en-btn"
-            class="px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors text-[var(--ink-muted)] hover:text-[var(--ink-sumi)]"
-          >
-            EN
+            AUTO
           </button>
         </div>
-        <button
-          type="button"
-          id="theme-toggle-btn"
-          class="px-2 py-0.5 rounded-full text-[10px] font-medium border border-[var(--border-washi)] bg-[var(--bg-card)] text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] transition-colors"
-          title="表示モード切替 (Auto / Light / Dark)"
-        >
-          AUTO
-        </button>
       </div>
     </div>
   </header>
@@ -455,39 +485,14 @@
 
   </main>
 
-  <!-- フッター：控えめなExcelデータ反映導線（運用者向け） -->
+  <!-- フッター：注意書きのみ -->
   <footer class="border-t border-[var(--border-washi)] bg-[var(--bg-washi-soft)]/80 mt-10">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--ink-soft2)]">
-      <div>
-        <div id="footer-note-text">
-          行事の日程・公開情報は例年実績をもとにしています。お出かけ前に公式情報をご確認ください。
-        </div>
-        <div id="footer-source-status" class="text-[11px] text-[var(--ink-subtle)] mt-0.5">
-          内蔵データ（8季節・72候・96行事・80カード）を表示中
-        </div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-5 text-xs text-[var(--ink-soft2)]">
+      <div id="footer-note-text">
+        行事の日程・公開情報は例年実績をもとにしています。お出かけ前に公式情報をご確認ください。
       </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <input
-          type="file"
-          id="excel-file-input"
-          accept=".xlsx,.xls,.csv"
-          class="hidden"
-        />
-        <button
-          type="button"
-          id="excel-load-btn"
-          class="px-3 py-1.5 rounded-lg border border-[var(--border-washi)] bg-[var(--bg-card)] hover:border-[var(--accent-kincha)] text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-sumi)] transition-colors cursor-pointer"
-        >
-          <span id="excel-btn-label">Excelデータを反映</span>
-        </button>
-        <button
-          type="button"
-          id="excel-reset-btn"
-          class="hidden px-2.5 py-1.5 rounded-lg border border-[var(--border-washi)] bg-transparent text-[11px] text-[var(--ink-soft2)] hover:text-[var(--ink-sumi)] cursor-pointer"
-        >
-          <span id="excel-reset-label">初期データに戻す</span>
-        </button>
+      <div id="footer-source-status" class="text-[11px] text-[var(--ink-subtle)] mt-0.5">
+        内蔵データ（8季節・72候・96行事・80カード）を表示中
       </div>
     </div>
   </footer>
@@ -975,6 +980,7 @@
       ja: {
         titlePrimary: '「旬巡」京歳時記',
         titleSecondary: 'Kyoto Almanac Quest',
+        manualLink: 'マニュアル',
         kiLabel: '今の京都の気配',
         kiPrefix: '二十四節気',
         kasanePrefix: '襲：',
@@ -1028,9 +1034,6 @@
         officialLink: '公式情報で確認 ↗',
         footerNote: '行事の日程・公開情報は例年実績をもとにしています。お出かけ前に公式情報をご確認ください。',
         sourceEmbedded: '内蔵データ（8季節・72候・96行事・80カード）を表示中',
-        sourceExcelPrefix: 'Excel反映中：',
-        excelBtn: 'Excelデータを反映',
-        excelReset: '初期データに戻す',
         noCardsMsg: '条件に合う過ごし方カードがありません。時間帯や空模様の条件を広げてお試しください。',
         noEventsMsg: 'この時期に該当する行事データは見つかりませんでした。',
         noSearchMsg: '該当する項目が見つかりませんでした。別の言葉やプルダウンをお試しください。',
@@ -1039,6 +1042,7 @@
       en: {
         titlePrimary: 'Kyoto Almanac Quest',
         titleSecondary: '「旬巡」京歳時記',
+        manualLink: 'Manual',
         kiLabel: 'Current Season in Kyoto',
         kiPrefix: 'Solar Term',
         kasanePrefix: 'Kasane: ',
@@ -1092,9 +1096,6 @@
         officialLink: 'Official Info ↗',
         footerNote: 'Event dates and temple openings follow typical annual schedules. Please check official sources before visiting.',
         sourceEmbedded: 'Using Built-in Dataset (8 Seasons · 72 Kō · 96 Events · 80 Cards)',
-        sourceExcelPrefix: 'Live Excel Synced: ',
-        excelBtn: 'Load Excel File',
-        excelReset: 'Reset to Built-in',
         noCardsMsg: 'No cards match the current filter. Try widening the time slot or weather selection.',
         noEventsMsg: 'No calendar events listed for this exact window.',
         noSearchMsg: 'No matching entries found. Try another keyword or dropdown selection.',
@@ -1107,6 +1108,7 @@
     const state = {
       lang: 'ja',
       theme: 'auto', // 'auto' | 'light' | 'dark'
+      fsz: 0, // 本文文字スケール段階: -1 / 0 / +1
       view: 'portal', // 'portal' | 'almanac' | 'search'
       selectedDate: '2026-11-29',
       selectedKouId: 'K59',
@@ -1128,7 +1130,6 @@
         events: embeddedRaw.events,
         cards: embeddedRaw.cards
       },
-      excelFileName: ''
     };
 
     // =======================================================
@@ -1158,6 +1159,22 @@
       state.theme = state.theme === 'auto' ? 'light' : state.theme === 'light' ? 'dark' : 'auto';
       try { localStorage.setItem('kaq-theme', state.theme); } catch (e) { /* private mode */ }
       applyTheme();
+    }
+
+    // 本文文字サイズ（タイトル・ラベルは対象外）。段階: -1=0.85, 0=1, +1=1.15
+    const FSZ_STEPS = [-1, 0, 1];
+    const FSZ_VALUES = { '-1': 0.85, '0': 1, '1': 1.15 };
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--fsz', FSZ_VALUES[String(state.fsz)]);
+    }
+
+    function changeFontSize(delta) {
+      const idx = FSZ_STEPS.indexOf(state.fsz);
+      const next = Math.min(FSZ_STEPS.length - 1, Math.max(0, idx + delta));
+      state.fsz = FSZ_STEPS[next];
+      try { localStorage.setItem('kaq-fsz', String(state.fsz)); } catch (e) { /* private mode */ }
+      applyFontSize();
     }
 
     function showToast(msg) {
@@ -1335,6 +1352,9 @@
       const secondaryEl = document.getElementById('brand-secondary-title');
       primaryEl.textContent = c.titlePrimary;
       secondaryEl.textContent = c.titleSecondary;
+      const manualLink = document.getElementById('manual-link');
+      manualLink.textContent = c.manualLink;
+      manualLink.href = state.lang === 'ja' ? 'docs/manual-ja.html' : 'docs/manual-en.html';
 
       const jaBtn = document.getElementById('lang-ja-btn');
       const enBtn = document.getElementById('lang-en-btn');
@@ -1347,17 +1367,7 @@
       }
 
       document.getElementById('footer-note-text').textContent = c.footerNote;
-      const statusEl = document.getElementById('footer-source-status');
-      const resetBtn = document.getElementById('excel-reset-btn');
-      if (state.excelFileName) {
-        statusEl.textContent = `${c.sourceExcelPrefix}${state.excelFileName} (${state.data.cards.length} cards / ${state.data.events.length} events)`;
-        resetBtn.classList.remove('hidden');
-      } else {
-        statusEl.textContent = c.sourceEmbedded;
-        resetBtn.classList.add('hidden');
-      }
-      document.getElementById('excel-btn-label').textContent = c.excelBtn;
-      document.getElementById('excel-reset-label').textContent = c.excelReset;
+      document.getElementById('footer-source-status').textContent = c.sourceEmbedded;
     }
 
     function renderDropdownPickers(containerId, idPrefix) {
@@ -1956,134 +1966,6 @@
     }
 
     // =======================================================
-    // 4. Excelファイル直接読込（SheetJS）
-    // =======================================================
-    function handleExcelFile(file) {
-      if (!file || typeof XLSX === 'undefined') {
-        showToast('Excel reader unavailable');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-
-          const readSheetRows = (sheetName) => {
-            const ws = workbook.Sheets[sheetName];
-            if (!ws) return null;
-            return XLSX.utils.sheet_to_json(ws, { defval: '' });
-          };
-
-          const sRows = readSheetRows('M_Seasons_8');
-          const kRows = readSheetRows('L1_72Kou');
-          const cRows = readSheetRows('L2_Calendar');
-          const aRows = readSheetRows('L3_ActionCards');
-
-          if (Array.isArray(sRows) && sRows.length > 0) {
-            state.data.seasons = sRows.map(r => ({
-              season_id: String(r.season_id || '').trim(),
-              season_name_ja: String(r.season_name_ja || '').trim(),
-              season_name_en: String(r.season_name_en || '').trim(),
-              period_label_ja: String(r.period_label_ja || '').trim(),
-              period_label_en: String(r.period_label_en || '').trim(),
-              climate_summary_ja: String(r.climate_summary_ja || '').trim(),
-              climate_summary_en: String(r.climate_summary_en || '').trim(),
-              kasane_name_ja: String(r.kasane_name_ja || '').trim(),
-              color_top_hex: String(r.color_top_hex || '#7A5810').trim(),
-              color_bottom_hex: String(r.color_bottom_hex || '#4A5568').trim()
-            })).filter(x => x.season_id);
-          }
-
-          if (Array.isArray(kRows) && kRows.length > 0) {
-            state.data.kou = kRows.map(r => ({
-              kou_id: String(r.kou_id || '').trim(),
-              sekki_ja: String(r.sekki_ja || '').trim(),
-              sekki_en: String(r.sekki_en || '').trim(),
-              kou_order: String(r.kou_order || '').trim(),
-              kou_ja: String(r.kou_ja || '').trim(),
-              kou_en: String(r.kou_en || '').trim(),
-              start_mmdd: String(r.start_mmdd || '0101').padStart(4, '0'),
-              end_mmdd: String(r.end_mmdd || '0105').padStart(4, '0'),
-              season_id: String(r.season_id || 'S08').trim(),
-              essay_ja: String(r.essay_ja || '').trim(),
-              essay_en: String(r.essay_en || '').trim(),
-              shun_ja: String(r.shun_ja || '').trim(),
-              shun_en: String(r.shun_en || '').trim(),
-              kasane_ja: String(r.kasane_ja || '').trim(),
-              kasane_en: String(r.kasane_en || '').trim(),
-              color_top_hex: String(r.color_top_hex || '#7A5810').trim(),
-              color_bottom_hex: String(r.color_bottom_hex || '#4A5568').trim()
-            })).filter(x => x.kou_id);
-          }
-
-          if (Array.isArray(cRows) && cRows.length > 0) {
-            state.data.events = cRows.map(r => ({
-              event_id: String(r.event_id || '').trim(),
-              month_no: Number(r.month_no) || 1,
-              kou_id: String(r.kou_id || '').trim(),
-              season_id: String(r.season_id || 'S08').trim(),
-              event_name_ja: String(r.event_name_ja || '').trim(),
-              event_name_en: String(r.event_name_en || '').trim(),
-              event_type: String(r.event_type || '').trim(),
-              search_start_mmdd: String(r.search_start_mmdd || '0101').padStart(4, '0'),
-              search_end_mmdd: String(r.search_end_mmdd || '1231').padStart(4, '0'),
-              date_rule_ja: String(r.date_rule_ja || '').trim(),
-              date_rule_en: String(r.date_rule_en || '').trim(),
-              time_slots: String(r.time_slots || '').trim(),
-              venue_ja: String(r.venue_ja || '').trim(),
-              venue_en: String(r.venue_en || '').trim(),
-              origin_summary_ja: String(r.origin_summary_ja || '').trim(),
-              origin_summary_en: String(r.origin_summary_en || '').trim(),
-              official_url: String(r.official_url || '').trim(),
-              search_tags_ja: String(r.search_tags_ja || '').trim(),
-              search_tags_en: String(r.search_tags_en || '').trim(),
-              verification_status: String(r.verification_status || '').trim()
-            })).filter(x => x.event_id);
-          }
-
-          if (Array.isArray(aRows) && aRows.length > 0) {
-            state.data.cards = aRows.map(r => ({
-              card_id: String(r.card_id || '').trim(),
-              season_id: String(r.season_id || 'S08').trim(),
-              action_category: String(r.action_category || '観る').trim(),
-              card_title_ja: String(r.card_title_ja || '').trim(),
-              card_title_en: String(r.card_title_en || '').trim(),
-              vibe_badge_ja: String(r.vibe_badge_ja || '').trim(),
-              vibe_badge_en: String(r.vibe_badge_en || '').trim(),
-              peak_kou_ids: String(r.peak_kou_ids || '').trim(),
-              peak_period_ja: String(r.peak_period_ja || '').trim(),
-              peak_period_en: String(r.peak_period_en || '').trim(),
-              time_slots: String(r.time_slots || '').trim(),
-              weather_tags: String(r.weather_tags || '').trim(),
-              area_dispersion: String(r.area_dispersion || '').trim(),
-              target_items_ja: String(r.target_items_ja || '').trim(),
-              target_items_en: String(r.target_items_en || '').trim(),
-              search_tags_ja: String(r.search_tags_ja || '').trim(),
-              search_tags_en: String(r.search_tags_en || '').trim(),
-              body_guide_ja: String(r.body_guide_ja || '').trim(),
-              body_guide_en: String(r.body_guide_en || '').trim(),
-              sensory_cue_ja: String(r.sensory_cue_ja || '').trim(),
-              sensory_cue_en: String(r.sensory_cue_en || '').trim(),
-              etiquette_note_ja: String(r.etiquette_note_ja || '').trim(),
-              etiquette_note_en: String(r.etiquette_note_en || '').trim(),
-              spot_examples_ja: String(r.spot_examples_ja || '').trim(),
-              image_id: String(r.image_id || '').trim(),
-              priority_rank: Number(r.priority_rank) || 2
-            })).filter(x => x.card_id);
-          }
-
-          state.excelFileName = file.name;
-          renderAll();
-          showToast(state.lang === 'ja' ? `${file.name} を反映しました` : `Loaded ${file.name}`);
-        } catch (err) {
-          showToast(state.lang === 'ja' ? 'Excelファイルの読込に失敗しました' : 'Failed to parse Excel file');
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    // =======================================================
     // 5. イベントリスナー登録
     // =======================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -2096,6 +1978,14 @@
       applyTheme();
       document.getElementById('theme-toggle-btn').addEventListener('click', cycleTheme);
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+      try {
+        const savedFsz = Number(localStorage.getItem('kaq-fsz'));
+        if (FSZ_STEPS.includes(savedFsz)) state.fsz = savedFsz;
+      } catch (e) { /* private mode */ }
+      applyFontSize();
+      document.getElementById('font-inc-btn').addEventListener('click', () => changeFontSize(1));
+      document.getElementById('font-dec-btn').addEventListener('click', () => changeFontSize(-1));
 
       document.getElementById('brand-home-btn').addEventListener('click', () => switchView('portal'));
       document.getElementById('lang-ja-btn').addEventListener('click', () => {
@@ -2193,27 +2083,6 @@
         if (e.target === document.getElementById('detail-sheet-backdrop')) {
           closeDetailSheet();
         }
-      });
-
-      const fileInput = document.getElementById('excel-file-input');
-      document.getElementById('excel-load-btn').addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleExcelFile(e.target.files[0]);
-          e.target.value = '';
-        }
-      });
-
-      document.getElementById('excel-reset-btn').addEventListener('click', () => {
-        state.data = {
-          seasons: embeddedRaw.seasons,
-          kou: embeddedRaw.kou,
-          events: embeddedRaw.events,
-          cards: embeddedRaw.cards
-        };
-        state.excelFileName = '';
-        renderAll();
-        showToast(state.lang === 'ja' ? '初期データに戻しました' : 'Restored built-in dataset');
       });
 
       // 初期日付を今日（2026-11-29）に合わせて初期化

@@ -45,6 +45,14 @@
   /* レスポンシブ幅トークン */
   --layout-max-width: 48rem; /* Tailwind max-w-3xl (768px) */
   --sheet-max-width: 680px;
+
+  /* 本文文字スケール（A+/A- で 0.85 / 1 / 1.15 に切替。タイトル・ラベルは対象外） */
+  --fsz: 1;
+}
+
+/* 本文文字のみ拡大縮小（見出し・ボタン・小ラベルは除外） */
+main p, main li, .sheet-panel p, .sheet-panel li {
+  zoom: var(--fsz);
 }
 
 /* ダークモード（Kyoto-Strata準拠パレット）: data-theme="dark" または OS設定がdarkのauto時 */

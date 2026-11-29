@@ -1969,8 +1969,13 @@
 
     document.getElementById('lookup-close-btn').addEventListener('click', closeLookup);
 
+    lookupFab.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+    });
     lookupFab.addEventListener('click', () => {
-      if (lookupCurrent) openLookup(lookupCurrent);
+      if (lookupCurrent && !lookupPanel.classList.contains('show')) {
+        openLookup(lookupCurrent);
+      }
     });
     lookupFab.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {

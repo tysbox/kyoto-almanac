@@ -20,14 +20,14 @@
 
 ## データ構造（8季節・72候・96行事・89カード）
 
-マスターデータ（`data/master/Shinso_Saijiki_Master_v5_Batch4_Complete80.xlsx`）およびアプリ内蔵JSONは、以下の4つのデータテーブルで構成されています（Excelブックには集計用の `Summary_Dashboard` シートも含まれます）。
+マスターデータ（`data/master/Shinso_Saijiki_Master_v8_Complete89.xlsx`）およびアプリ内蔵JSONは、以下の4つのデータテーブルで構成されています（Excelブックには集計用の `Summary_Dashboard` シートも含まれます）。
 
 | シート名 | 件数 | 内容 |
 | --- | --- | --- |
 | `M_Seasons_8` | 8季節 | 京都独自の8つの季節区分（早春〜厳冬）、時期、気候概要、襲の色目（上下2色のHEX値） |
 | `L1_72Kou` | 72候 | 二十四節気・七十二候（`K01`〜`K72`）、開始/終了日（`MMDD`）、エッセイ、旬の気配、候ごとの襲の色目 |
 | `L2_Calendar` | 96行事 | 京都市内の祭礼・神事・法要・縁日・特別拝観・花の見頃（日程ルール・会場・由来・公式URL） |
-| `L3_ActionCards` | 80カード | 4つの漢字アクション（観・味・歩・調）に基づく体験ガイド（時間帯・空模様・エリア分散・五感のレンズ・所作） |
+| `L3_ActionCards` | 89カード | 4つの漢字アクション（観・味・歩・調）に基づく体験ガイド（時間帯・空模様・エリア分散・五感のレンズ・所作） |
 
 ---
 
@@ -50,7 +50,7 @@ Kyoto Almanac Quest/
 │   └── almanac.css                                  # 和紙・墨色・金茶・襲の色目・カード・ボトムシートのスタイル定義
 ├── data/
 │   └── master/
-│       └── Shinso_Saijiki_Master_v5_Batch4_Complete80.xlsx  # マスターデータExcel
+│       └── Shinso_Saijiki_Master_v8_Complete89.xlsx  # マスターデータExcel
 ├── docs/                                            # 企画・調査資料用ディレクトリ
 ├── .gitignore
 └── README.md

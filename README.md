@@ -18,7 +18,7 @@
 
 ---
 
-## データ構造（8季節・72候・96行事・80カード）
+## データ構造（8季節・72候・96行事・89カード）
 
 マスターデータ（`data/master/Shinso_Saijiki_Master_v5_Batch4_Complete80.xlsx`）およびアプリ内蔵JSONは、以下の4つのデータテーブルで構成されています（Excelブックには集計用の `Summary_Dashboard` シートも含まれます）。
 
@@ -33,7 +33,7 @@
 
 ## Excel直接読込の仕組み
 
-`kyoto_almanac_quest.html` には初期表示用の8季節・72候・96行事・80カードが `<script id="saijiki-embedded-data" type="application/json">` として埋め込まれていますが、フッターの **「Excelデータを反映」** ボタンからローカルのExcelファイルを直接読み込むことも可能です。
+`kyoto_almanac_quest.html` には初期表示用の8季節・72候・96行事・89カードが `<script id="saijiki-embedded-data" type="application/json">` として埋め込まれていますが、フッターの **「Excelデータを反映」** ボタンからローカルのExcelファイルを直接読み込むことも可能です。
 
 1. ブラウザ上で [SheetJS (`xlsx-0.20.3`)](https://cdn.sheetjs.com/) を読み込み、`FileReader.readAsArrayBuffer()` を使ってクライアントサイドのみで解析します（外部サーバーへのアップロードは行いません）。
 2. ブック内の `M_Seasons_8` / `L1_72Kou` / `L2_Calendar` / `L3_ActionCards` の各シートを `XLSX.utils.sheet_to_json()` でパースし、アプリケーションの `state.data` を差し替えて即時再描画します。

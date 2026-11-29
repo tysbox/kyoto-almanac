@@ -594,6 +594,21 @@
     </div>
   </div>
 
+  <!-- 語句オンライン検索（タップ/選択語をGoogle等で検索） -->
+  <div id="lookup-panel" class="lookup-panel" role="dialog" aria-modal="false" aria-labelledby="lookup-word">
+    <div class="lookup-inner">
+      <div class="lookup-head">
+        <div class="lookup-title-wrap">
+          <b id="lookup-word"></b>
+          <span id="lookup-type" class="lookup-type"></span>
+        </div>
+        <button type="button" id="lookup-close-btn" class="lookup-close" aria-label="閉じる">✕</button>
+      </div>
+      <div id="lookup-links" class="lookup-links"></div>
+    </div>
+  </div>
+  <div id="lookup-fab" class="lookup-fab" role="button" tabindex="0" aria-label="選択語を検索"></div>
+
   <!-- 通知トースト -->
   <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
 
@@ -1468,42 +1483,6 @@
       }
     }
 
-    // 英語/ローマ字 → 日本語の検索エイリアス（歳時記・京都関連語を優先カバー）
-    const SEARCH_ALIAS = {
-      'momiji': ['紅葉', 'もみじ'], 'maple': ['紅葉', 'もみじ', '楓'], 'autumn leaves': ['紅葉', 'もみじ'],
-      'fallen maple': ['敷き紅葉'], 'shikimomiji': ['敷き紅葉'],
-      'gion': ['祇園'], 'gion matsuri': ['祇園祭'], 'gion festival': ['祇園祭'],
-      'aoi': ['葵'], 'aoi matsuri': ['葵祭'], 'jidai matsuri': ['時代祭'], 'jidai': ['時代祭'],
-      'setsubun': ['節分'], 'hanami': ['花見'], 'cherry blossom': ['桜', '花見'],
-      'tsukimi': ['月見', '観月', '十五夜'], 'moon viewing': ['月見', '観月', '十五夜'], 'juugoya': ['十五夜'],
-      'obon': ['盆', 'お盆'], 'higan': ['彼岸'], 'tanabata': ['七夕'], 'hinamatsuri': ['ひな祭り', '雛祭り'],
-      'ukai': ['鵜飼'], 'cormorant': ['鵜飼'], 'kaomise': ['顔見世'], 'yoiyama': ['宵山'],
-      'okuribi': ['送り火'], 'gozan': ['五山の送り火', '送り火'], 'bonfire': ['送り火', '火祭'],
-      'kurama': ['鞍馬'], 'fire festival': ['火祭', '鞍馬の火祭'], 'mitarai': ['御手洗'],
-      'noryo': ['納涼床', '川床'], 'noryo-yuka': ['納涼床', '川床'], 'kawayuka': ['川床', '納涼床'],
-      'shigure': ['時雨'], 'risshun': ['立春'], 'usui': ['雨水'], 'keichitsu': ['啓蟄'],
-      'shunbun': ['春分'], 'seimei': ['清明'], 'kokuu': ['穀雨'], 'rikka': ['立夏'],
-      'shoman': ['小満'], 'boshu': ['芒種'], 'geshi': ['夏至'], 'shosho': ['小暑'],
-      'taisho': ['大暑'], 'risshu': ['立秋'], 'hakuro': ['白露'], 'shubun': ['秋分'],
-      'kanro': ['寒露'], 'soko': ['霜降'], 'ritto': ['立冬'], 'shosetsu': ['小雪'],
-      'taisetsu': ['大雪'], 'toji': ['冬至'], 'shokan': ['小寒'], 'daikan': ['大寒'],
-      'hiei oroshi': ['比叡おろし', '比叡颪'], 'hieioroshi': ['比叡おろし'],
-      'horikawa': ['堀川ごぼう'], 'horikawa gobo': ['堀川ごぼう'],
-      'shogoin': ['聖護院かぶら'], 'senmaizuke': ['千枚漬け'], 'suguki': ['すぐき'],
-      'yudofu': ['湯豆腐'], 'ayu': ['鮎'], 'hamo': ['鱧'], 'minazuki': ['水無月'],
-      'chimaki': ['粽'], 'hanabira mochi': ['花びら餅'], 'chigo mochi': ['ちご餅'],
-      'wakayu': ['若鮎'], 'fukimiso': ['蕗味噌'], 'warabi': ['わらび'], 'hichigiri': ['引き千切り'],
-      'spring': ['春'], 'summer': ['夏'], 'autumn': ['秋'], 'fall': ['秋'], 'winter': ['冬'],
-    };
-    function expandQuery(q) {
-      const forms = [q];
-      const lq = q.toLowerCase();
-      for (const [en, jas] of Object.entries(SEARCH_ALIAS)) {
-        if (lq.includes(en)) jas.forEach(j => forms.push(j.toLowerCase()));
-      }
-      return forms;
-    }
-
     function runSearchFromCurrentState() {
       const q = String(state.searchQuery || '').trim().toLowerCase();
       const activePickers = Object.entries(state.pickerValues)
@@ -1515,10 +1494,9 @@
         return;
       }
 
-      const qForms = expandQuery(q);
       const matchesText = (haystack) => {
         const h = String(haystack || '').toLowerCase();
-        const qOk = !q || qForms.some(f => h.includes(f));
+        const qOk = !q || h.includes(q);
         const pickerOk = activePickers.length === 0 || activePickers.some(pVal => h.includes(pVal));
         return qOk && pickerOk;
       };
@@ -1813,14 +1791,6 @@
         runSearchFromCurrentState();
       });
 
-      // 入力するたびに即時検索（デバウンス付き）
-      let searchDebounce = null;
-      document.getElementById('portal-search-input').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => runSearchFromCurrentState(), 250);
-      });
-
       document.getElementById('portal-reset-pickers-btn').addEventListener('click', () => {
         state.pickerValues = {
           flora: '',
@@ -1881,13 +1851,6 @@
         runSearchFromCurrentState();
       });
 
-      let searchViewDebounce = null;
-      document.getElementById('search-view-input').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearTimeout(searchViewDebounce);
-        searchViewDebounce = setTimeout(() => runSearchFromCurrentState(), 250);
-      });
-
       document.getElementById('close-sheet-btn').addEventListener('click', closeDetailSheet);
       document.getElementById('detail-sheet-backdrop').addEventListener('click', (e) => {
         if (e.target === document.getElementById('detail-sheet-backdrop')) {
@@ -1901,6 +1864,147 @@
       state.selectedSeasonId = initKou.season_id;
 
       renderAll();
+    });
+
+    // =======================================================
+    // 語句オンライン検索（タップ/選択語 → Google・AI・日本文化サイト）
+    // =======================================================
+    const lookupFab = document.getElementById('lookup-fab');
+    const lookupPanel = document.getElementById('lookup-panel');
+    const lookupWord = document.getElementById('lookup-word');
+    const lookupType = document.getElementById('lookup-type');
+    const lookupLinks = document.getElementById('lookup-links');
+    let lookupCurrent = '';
+
+    // 歳時記語句（二十四節気・七十二候・京都の年中行事）: 日本語優先で検索
+    const SAIJIKI_JA = [
+      '立春','雨水','啓蟄','春分','清明','穀雨','立夏','小満','芒種','夏至','小暑','大暑',
+      '立秋','処暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒','大寒',
+      '東風解凍','黄鶯睆睆','魚上氷','土脉潤起','霞始靆','草木萌動','蟄虫啓戸','桃始笑','菜虫化蝶',
+      '雀始巣','桜始開','雷乃発声','玄鳥至','鴻雁北','虹始見','桐始結花','田鼠化為鴽','牡丹華',
+      '霜止出苗','葭始生','竹笋生','蚯蚓出','蛙始鳴','紅花栄','蚕起食桑','麦秋至','螳螂生',
+      '腐草為蛍','梅子黄','乃東枯','菖蒲華','半夏生','温風至','蓮始開','鷹乃学習','寒蝉鳴',
+      '蒙霧升降','禾乃登','綿柎開','天地始粛','草露白','鶺鴒鳴','玄鳥去','白露','水始涸',
+      '蟄虫坏戸','雷乃収声','水始氷','地始凍','山茶始開','金盞香','野馬紅葉','朔風払葉',
+      '橘始黄','閉塞成冬','熊蟄穴','鱖魚群','乃東生','麋角解','雪下出麦','水泉動','雉始雊',
+      '芹乃栄','水沢腹堅','款冬華','鶏始乳','大寒',
+      '祇園祭','祇園会','葵祭','時代祭','節分','ひな祭り','端午の節句','七夕','盆','彼岸',
+      '十五夜','観月','月見','重陽の節句','大晦','元日','正月','初詣','花見','紅葉','紅葉狩り',
+      '納涼床','川床','宵山','五山の送り火','送り火','鞍馬の火祭','火祭','鵜飼','顔見世',
+      '御手洗祭','初天神','終い天神','時雨','式年遷宮','屏風祭','比叡おろし','比叡颪',
+      '堀川ごぼう','聖護院かぶら','千枚漬け','すぐき','湯豆腐','敷き紅葉','照り紅葉',
+      '柚子味噌','右近の橘','蕗味噌','わらび','引き千切り','鮎','若鮎','鱧','鱧落とし',
+      '賀茂なす','水無月','祇園ちご餅','花びら餅','白味噌雑煮','粽','北山時雨','青もみじ',
+      '春','夏','秋','冬','季節','歳時'
+    ];
+    const SAIJIKI_SET = new Set(SAIJIKI_JA);
+
+    function isSaijikiTerm(text) {
+      const t = String(text || '').trim();
+      if (!t) return false;
+      if (SAIJIKI_SET.has(t)) return true;
+      // 部分一致（「紅葉狩り」等の複合語にも対応）
+      for (const s of SAIJIKI_SET) {
+        if (t.includes(s)) return true;
+      }
+      return false;
+    }
+
+    function buildLookupLinks(word) {
+      const w = String(word || '').trim();
+      if (!w) return '';
+      const enc = encodeURIComponent(w);
+      const sj = isSaijikiTerm(w);
+      const A = (href, label, primary) =>
+        `<a href="${href}" target="_blank" rel="noopener"${primary ? ' class="lookup-primary"' : ''}>${label}</a>`;
+      let links = A(`https://www.google.com/search?q=${enc}`, 'Google', true);
+      if (sj) {
+        links += A(`https://www.google.com/search?q=${enc}+京都+歳時記`, 'Google（日本語・歳時記）');
+        links += A(`https://www.google.com/search?q=${enc}+site:go.jp`, 'Google（go.jp）');
+        links += A(`https://www.google.com/search?q=${enc}+site:kyoto.jp+OR+site:pref.kyoto.lg.jp`, '京都公式');
+        links += A(`https://www.google.com/search?q=${enc}+site:ja.wikipedia.org`, 'Wikipedia（日本語）');
+        links += A(`https://www.google.com/search?q=${enc}+site:perplexity.ai+OR+site:chatgpt.com+OR+site:gemini.google.com`, 'AI検索');
+        links += A(`https://www.google.com/search?q=${enc}+祭り+行事+京都`, '祭り・行事');
+      } else {
+        links += A(`https://www.google.com/search?q=${enc}+京都`, 'Google（京都）');
+        links += A(`https://www.google.com/search?q=${enc}+site:ja.wikipedia.org`, 'Wikipedia（日本語）');
+        links += A(`https://www.google.com/search?q=${enc}+site:perplexity.ai+OR+site:chatgpt.com+OR+site:gemini.google.com`, 'AI検索');
+      }
+      return links;
+    }
+
+    function openLookup(word) {
+      const w = String(word || '').trim();
+      if (!w) return;
+      lookupCurrent = w;
+      lookupWord.textContent = w;
+      lookupType.textContent = isSaijikiTerm(w) ? '歳時記優先' : '';
+      lookupLinks.innerHTML = buildLookupLinks(w);
+      lookupPanel.classList.add('show');
+      hideLookupFab();
+    }
+
+    function closeLookup() {
+      lookupPanel.classList.remove('show');
+      lookupCurrent = '';
+    }
+
+    function showLookupFab(word) {
+      const w = String(word || '').trim();
+      if (!w) return;
+      lookupCurrent = w;
+      lookupFab.innerHTML = `<span class="lookup-fab-icon">🔍</span>${w}`;
+      lookupFab.classList.add('show');
+    }
+
+    function hideLookupFab() {
+      lookupFab.classList.remove('show');
+    }
+
+    document.getElementById('lookup-close-btn').addEventListener('click', closeLookup);
+
+    lookupFab.addEventListener('click', () => {
+      if (lookupCurrent) openLookup(lookupCurrent);
+    });
+    lookupFab.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (lookupCurrent) openLookup(lookupCurrent);
+      }
+    });
+
+    // テキスト選択 → FAB表示（どこでも選択可能）
+    function cleanSelection(raw) {
+      let t = String(raw || '').replace(/\s+/g, ' ').trim();
+      // 前後の括弧・句読点・記号を取り除く（「紅葉」→ 紅葉）
+      t = t.replace(/^[「『（(【\[・、。\s]+/, '').replace(/[」』）)】\]・、。\s]+$/, '').trim();
+      return t;
+    }
+    document.addEventListener('selectionchange', () => {
+      const sel = window.getSelection();
+      const text = sel ? cleanSelection(sel.toString()) : '';
+      if (text.length >= 1 && text.length <= 60 && !lookupPanel.classList.contains('show')) {
+        showLookupFab(text);
+      } else {
+        hideLookupFab();
+      }
+    });
+
+    // 語句タップ（単語クリック）→ 直接オンライン検索
+    document.addEventListener('dblclick', (e) => {
+      const sel = window.getSelection();
+      const text = sel ? cleanSelection(sel.toString()) : '';
+      if (text.length >= 1 && text.length <= 60) {
+        openLookup(text);
+      }
+    });
+
+    // パネル外タップで閉じる
+    document.addEventListener('click', (e) => {
+      if (!lookupPanel.classList.contains('show')) return;
+      if (e.target.closest('#lookup-panel')) return;
+      if (e.target.closest('#lookup-fab')) return;
+      closeLookup();
     });
   </script>
 </body>

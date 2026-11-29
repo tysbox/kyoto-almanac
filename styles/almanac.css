@@ -379,3 +379,134 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* =======================================================
+   語句オンライン検索（タップ/選択語 → Google等）
+   ======================================================= */
+.lookup-fab {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  max-width: 90vw;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ink-sumi);
+  color: var(--on-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lookup-fab.show {
+  display: inline-flex;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.lookup-fab .lookup-fab-icon {
+  flex: 0 0 auto;
+  font-size: 0.9rem;
+}
+
+.lookup-panel {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 95;
+  max-height: 76vh;
+  overflow-y: auto;
+  background: var(--bg-card, #fdfcf7);
+  border-top: 3px double var(--accent-kincha, #7a5810);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.22);
+  transform: translateY(105%);
+  transition: transform 0.24s ease;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.lookup-panel.show {
+  transform: translateY(0);
+}
+.lookup-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.lookup-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft, #e3e0d4);
+}
+.lookup-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.lookup-title-wrap b {
+  font-size: 1.05rem;
+  color: var(--ink-sumi, #2b2f36);
+  letter-spacing: 0.02em;
+}
+.lookup-type {
+  font-size: 0.68rem;
+  color: var(--ink-muted, #6b6f76);
+  letter-spacing: 0.06em;
+}
+.lookup-close {
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  color: var(--ink-muted, #6b6f76);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 9999px;
+}
+.lookup-close:hover {
+  background: var(--badge-bg, #f0eee4);
+  color: var(--ink-sumi, #2b2f36);
+}
+.lookup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+}
+.lookup-links a {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid var(--border-washi, #d8d4c6);
+  border-radius: 9999px;
+  background: var(--bg-card-elevated, #fff);
+  color: var(--ink-sumi, #2b2f36);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.lookup-links a:hover {
+  border-color: var(--accent-kincha, #7a5810);
+  background: var(--badge-bg, #f0eee4);
+}
+.lookup-links a.lookup-primary {
+  background: var(--ink-sumi, #2b2f36);
+  color: var(--on-ink, #fdfcf7);
+  border-color: var(--ink-sumi, #2b2f36);
+}
+.lookup-links a.lookup-primary:hover {
+  background: var(--hover-ink, #3d424b);
+}

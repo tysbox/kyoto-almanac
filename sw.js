@@ -1,9 +1,9 @@
 // Kyoto Almanac Quest — Service Worker (PWA offline support)
 // バージョンを上げると古いキャッシュが入れ替わる
-const VERSION = 'kaq-v1';
+const VERSION = 'kaq-v2';
 const SHELL = 'kaq-shell-' + VERSION;
 const SHELLF = [
-  './',
+  './index.html',
   './kyoto_almanac_quest.html',
   './styles/almanac.css',
   './manifest.webmanifest',
@@ -11,7 +11,20 @@ const SHELLF = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './docs/manual-ja.html',
-  './docs/manual-en.html'
+  './docs/manual-en.html',
+  './vendor/tailwindcss.js',
+  './vendor/fonts.css',
+  './vendor/fonts/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFBEj75s.ttf',
+  './vendor/fonts/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFCMj75s.ttf',
+  './vendor/fonts/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFM8k75s.ttf',
+  './vendor/fonts/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFPYk75s.ttf',
+  './vendor/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf',
+  './vendor/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf',
+  './vendor/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf',
+  './vendor/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf',
+  './vendor/fonts/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bwDOubA.ttf',
+  './vendor/fonts/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bzWPebA.ttf',
+  './vendor/fonts/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bzvPebA.ttf'
 ];
 
 self.addEventListener('install', (e) => {

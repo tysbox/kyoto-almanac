@@ -1,6 +1,6 @@
 // Kyoto Almanac Quest — Service Worker (PWA offline support)
 // バージョンを上げると古いキャッシュが入れ替わる
-const VERSION = 'kaq-v3';
+const VERSION = 'kaq-v4';
 const SHELL = 'kaq-shell-' + VERSION;
 const SHELLF = [
   './index.html',
@@ -43,35 +43,48 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 画面・アセットはネット優先（常に最新）。失敗時のみキャッシュへフォールバック
+// Stale-While-Revalidate: キャッシュから即座に返し、裏でネットワーク更新
 self.addEventListener('fetch', (e) => {
   const q = e.request;
   if (q.method !== 'GET') return;
   const u = new URL(q.url);
-  if (u.origin !== location.origin) return; // CDN (Tailwind/Fonts) は素通し
+  if (u.origin !== location.origin) return; // 外部オリジンは素通し
 
   const isNavigation = q.mode === 'navigate';
-  const acceptHeader = q.headers.get('accept') || '';
 
   e.respondWith((async () => {
-    const net = fetch(q).then((r) => {
+    const cache = await caches.open(SHELL);
+    const cached = await cache.match(q, { ignoreSearch: true });
+
+    // ネットワークで更新を試みる（失敗してもキャッシュがあればOK）
+    const netPromise = fetch(q).then((r) => {
       if (r.ok) {
-        const c = caches.open(SHELL);
-        c.then((cache) => cache.put(q, r.clone()).catch(() => {}));
+        cache.put(q, r.clone()).catch(() => {});
       }
       return r;
     }).catch(() => null);
-    const r = await Promise.race([net, new Promise((x) => setTimeout(() => x(null), 8000))]).catch(() => null);
-    if (r && r.ok) return r;
-    const hit = await caches.match(q, { ignoreSearch: true }).catch(() => null);
-    if (hit) return hit;
-    
-    // ナビゲーションリクエストの場合は index.html を返す（SPA的挙動）
+
+    // キャッシュがあれば即座に返す（stale）
+    if (cached) {
+      // 背景でネットワーク更新を開始（結果は無視）
+      netPromise.catch(() => {});
+      return cached;
+    }
+
+    // キャッシュになければネットワークを待つ（最大8秒）
+    const net = await Promise.race([
+      netPromise,
+      new Promise((resolve) => setTimeout(() => resolve(null), 8000))
+    ]).catch(() => null);
+
+    if (net && net.ok) return net;
+
+    // ナビゲーションなら index.html を試す
     if (isNavigation) {
-      const indexHit = await caches.match('./index.html', { ignoreSearch: true }).catch(() => null);
+      const indexHit = await cache.match('./index.html', { ignoreSearch: true });
       if (indexHit) return indexHit;
     }
-    
-    return new Response('offline', { status: 503 });
+
+    return new Response('offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   })());
 });

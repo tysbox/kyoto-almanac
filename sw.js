@@ -1,6 +1,6 @@
 // Kyoto Almanac Quest — Service Worker (PWA offline support)
 // バージョンを上げると古いキャッシュが入れ替わる
-const VERSION = 'kaq-v2';
+const VERSION = 'kaq-v3';
 const SHELL = 'kaq-shell-' + VERSION;
 const SHELLF = [
   './index.html',
@@ -50,6 +50,9 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(q.url);
   if (u.origin !== location.origin) return; // CDN (Tailwind/Fonts) は素通し
 
+  const isNavigation = q.mode === 'navigate';
+  const acceptHeader = q.headers.get('accept') || '';
+
   e.respondWith((async () => {
     const net = fetch(q).then((r) => {
       if (r.ok) {
@@ -62,6 +65,13 @@ self.addEventListener('fetch', (e) => {
     if (r && r.ok) return r;
     const hit = await caches.match(q, { ignoreSearch: true }).catch(() => null);
     if (hit) return hit;
+    
+    // ナビゲーションリクエストの場合は index.html を返す（SPA的挙動）
+    if (isNavigation) {
+      const indexHit = await caches.match('./index.html', { ignoreSearch: true }).catch(() => null);
+      if (indexHit) return indexHit;
+    }
+    
     return new Response('offline', { status: 503 });
   })());
 });

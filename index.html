@@ -873,12 +873,21 @@
 
     const embeddedRaw = JSON.parse(document.getElementById('saijiki-embedded-data').textContent);
 
+    // 今日の日付を ISO 形式 (YYYY-MM-DD) で取得
+    function getTodayISO() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
     const state = {
       lang: 'ja',
       theme: 'auto', // 'auto' | 'light' | 'dark'
       fsz: 0, // 本文文字スケール段階: -1 / 0 / +1
       view: 'portal', // 'portal' | 'almanac' | 'search'
-      selectedDate: '2026-11-29',
+      selectedDate: getTodayISO(),
       selectedKouId: 'K59',
       selectedSeasonId: 'S08',
       timeFilter: 'all',
@@ -1268,7 +1277,7 @@
     }
 
     function openDateAlmanac(isoDateStr) {
-      state.selectedDate = isoDateStr || '2026-11-29';
+      state.selectedDate = isoDateStr || getTodayISO();
       const mmdd = dateToMmdd(state.selectedDate);
       const kou = findKouByMmdd(mmdd);
       state.selectedKouId = kou.kou_id;
@@ -1764,6 +1773,9 @@
       document.getElementById('font-inc-btn').addEventListener('click', () => changeFontSize(1));
       document.getElementById('font-dec-btn').addEventListener('click', () => changeFontSize(-1));
 
+      // 日付入力フィールドを今日の日付で初期化
+      document.getElementById('portal-date-input').value = getTodayISO();
+
       document.getElementById('brand-home-btn').addEventListener('click', () => switchView('portal'));
       document.getElementById('lang-ja-btn').addEventListener('click', () => {
         state.lang = 'ja';
@@ -1785,7 +1797,7 @@
         openDateAlmanac(val || state.selectedDate);
       });
       document.getElementById('portal-date-input').addEventListener('change', (e) => {
-        state.selectedDate = e.target.value || '2026-11-29';
+        state.selectedDate = e.target.value || getTodayISO();
         renderPortal();
       });
 
